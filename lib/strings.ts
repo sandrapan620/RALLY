@@ -1,5 +1,6 @@
 /**
  * Every user-facing string lives here. Group by feature.
+ * Design-system components take their default copy from `strings.ui`.
  */
 export const strings = {
   app: {
@@ -38,6 +39,24 @@ export const strings = {
     conversation: 'Conversation',
     checkIn: 'Check in',
     notFound: 'Page not found',
+  },
+  ui: {
+    loading: 'Loading…',
+    errorTitle: 'Something went wrong',
+    errorBody: 'Check your connection and try again.',
+    retry: 'Try again',
+    emptyTitle: 'Nothing here yet',
+    codeInputLabel: '6-digit code',
+    codeDigit: (index: number, total: number) => `Digit ${index} of ${total}`,
+    daySelected: 'selected',
+    dayHasShift: 'has shifts',
+    severity: {
+      low: 'Low',
+      medium: 'Medium',
+      high: 'High',
+      critical: 'Critical',
+    },
+    severityA11y: (label: string) => `Severity: ${label}`,
   },
   a11y: {
     openRole: (role: string) => `Preview the ${role} app`,
