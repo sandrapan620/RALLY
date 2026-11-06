@@ -1,0 +1,55 @@
+import type { ExpoConfig } from 'expo/config';
+
+/**
+ * Expo app config. Read at build time and by `expo start`.
+ * Never put secrets here (it is bundled into the app). Supabase URL and the
+ * publishable key come from EXPO_PUBLIC_* env vars, read in lib/supabase.ts.
+ */
+const config: ExpoConfig = {
+  name: 'RALLY',
+  slug: 'rally',
+  owner: 'eng-170-rally',
+  version: '1.0.0',
+  scheme: 'rally',
+  platforms: ['ios', 'android'],
+  orientation: 'portrait',
+  icon: './assets/icon.png',
+  userInterfaceStyle: 'light',
+  ios: {
+    bundleIdentifier: 'com.eng170rally.rally',
+    supportsTablet: false,
+  },
+  android: {
+    package: 'com.eng170rally.rally',
+    adaptiveIcon: {
+      backgroundColor: '#FFF8F3',
+      foregroundImage: './assets/android-icon-foreground.png',
+      backgroundImage: './assets/android-icon-background.png',
+      monochromeImage: './assets/android-icon-monochrome.png',
+    },
+    predictiveBackGestureEnabled: false,
+  },
+  web: {
+    bundler: 'metro',
+    favicon: './assets/favicon.png',
+  },
+  plugins: [
+    'expo-router',
+    'expo-status-bar',
+    'expo-font',
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 200,
+        resizeMode: 'contain',
+        backgroundColor: '#FFF8F3',
+      },
+    ],
+  ],
+  experiments: {
+    typedRoutes: true,
+  },
+};
+
+export default config;
