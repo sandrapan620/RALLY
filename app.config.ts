@@ -50,6 +50,12 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: true,
   },
+  extra: {
+    // Links this app to the EAS project @eng-170-rally/rally. Not a secret.
+    eas: {
+      projectId: 'f2ed8b3b-0266-4ce0-bec7-fe6ad301179f',
+    },
+  },
 };
 
 export default config;
