@@ -45,6 +45,7 @@ Update this section if the scripts change.
 npm install                      # install
 npx expo install <package>       # ALWAYS use this to add packages (picks SDK-compatible versions)
 npx expo start                   # run the app (use a development build, not Expo Go, for push)
+npx expo start --go --tunnel     # open in Expo Go on campus Wi-Fi (no Apple account needed)
 npx expo start --clear           # after changing babel/metro/tailwind config
 npm run lint                     # ESLint (expo lint)
 npm run typecheck                # tsc --noEmit
@@ -198,3 +199,6 @@ A task is done when:
 - `babel-preset-expo` must be a direct dev dependency. Otherwise bundling fails with "Cannot find module 'babel-preset-expo'".
 - The role groups `(volunteer)`, `(lead)` and `(manager)` reuse route names, so `/chat` exists in all three. `app/_layout.tsx` uses `Stack.Protected` so only one role group is reachable at a time. Keep it that way when wiring real auth.
 - On a real phone, `127.0.0.1` means the phone itself. To reach local Supabase, set `EXPO_PUBLIC_SUPABASE_URL` to your computer's local network IP.
+- `expo-dev-client` is installed, so plain `npx expo start` serves a QR code for a development build. Use `--go` to open the app in Expo Go instead.
+- Campus Wi-Fi blocks the phone from reaching the laptop: the QR code opens Safari and never loads. Add `--tunnel`, or put the laptop on the phone's hotspot. "Gateway timeout" in Expo Go means the dev server isn't running or is still bundling; check Terminal, then reload.
+- Env vars must start with `EXPO_PUBLIC_`. Supabase's Next.js guide uses `NEXT_PUBLIC_`, which Expo ignores. `@supabase/ssr` is for web apps only; don't add it.

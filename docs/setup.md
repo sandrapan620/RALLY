@@ -8,11 +8,36 @@ changing any of these files.
 ```bash
 npm install
 cp .env.example .env              # then fill in the Supabase URL and publishable key
-npx expo start                    # scan the QR code with your development build
+npx expo start --go --tunnel      # then scan the QR code with the iPhone Camera
 ```
 
-Use a **development build**, not Expo Go. Push notifications need it, as does
-any native package we add later. To make one, sign in to Expo first, then build:
+### Testing on your phone today: Expo Go
+
+This works like a local dev server: your laptop builds the app and the Expo Go
+app on your phone downloads it. Keep Terminal running while you test. Saved
+changes show up on the phone in a second or two.
+
+1. Install **Expo Go** from the App Store or Play Store. You don't need an account
+   or an Apple Developer account.
+2. Run `npx expo start --go --tunnel`. You need `--go` because without it the QR
+   code targets a development build. `--tunnel` gets around campus Wi-Fi, which
+   blocks your phone from reaching your laptop. The `› Metro:` line should end
+   in `.on.expo.app`.
+3. Scan the QR code with the Camera and tap "Open in Expo Go", or type the
+   `exp://…` address under **Enter URL manually**. The first load can take a minute.
+
+**Troubleshooting:**
+- **The QR code opens Safari, which never loads:** you're not using the tunnel.
+- **"Gateway timeout":** the server isn't running, or it's still bundling. Check
+  Terminal for `iOS Bundled`, then tap Reload.
+- **The project is greyed out under "Projects":** that's normal, since nothing
+  is published yet. Use the address from Terminal instead.
+
+### Later: development build
+
+Push notifications need a development build, as does any native package Expo
+Go doesn't include. Building for a real iPhone needs a paid Apple Developer
+account; Android builds are free. Sign in to Expo first, then build:
 
 ```bash
 npx eas-cli@latest login          # once per computer
