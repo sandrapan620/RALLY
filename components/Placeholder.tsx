@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AppText, ScreenBackground } from '@/components/ui';
 import { strings } from '@/lib/strings';
 
 type PlaceholderProps = {
@@ -17,15 +18,19 @@ type PlaceholderProps = {
  */
 export function Placeholder({ title, route, children }: PlaceholderProps) {
   return (
-    <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
-      <View className="flex-1 gap-3 p-6">
-        <Text className="text-3xl font-semibold text-black" accessibilityRole="header">
-          {title}
-        </Text>
-        <Text className="font-mono text-sm text-neutral-500">{route}</Text>
-        <Text className="text-base text-neutral-700">{strings.placeholder.comingSoon}</Text>
-        {children}
-      </View>
-    </SafeAreaView>
+    <ScreenBackground>
+      <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
+        <View className="flex-1 gap-3 p-6">
+          <AppText variant="title1" accessibilityRole="header">
+            {title}
+          </AppText>
+          <AppText variant="caption" tone="ink2">
+            {route}
+          </AppText>
+          <AppText tone="ink2">{strings.placeholder.comingSoon}</AppText>
+          {children}
+        </View>
+      </SafeAreaView>
+    </ScreenBackground>
   );
 }

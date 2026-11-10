@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { strings } from '@/lib/strings';
@@ -20,7 +20,7 @@ export type CodeInputProps = {
  * the boxes are only a visual.
  */
 export function CodeInput({ value, onChangeText, onComplete, length = 6, help, error }: CodeInputProps) {
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const [focused, setFocused] = useState(false);
 
   const handleChange = (text: string) => {

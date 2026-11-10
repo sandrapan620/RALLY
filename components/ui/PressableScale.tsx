@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import {
   Animated,
   Easing,
@@ -38,7 +38,8 @@ export function PressableScale({
   children,
   ...rest
 }: PressableScaleProps) {
-  const scale = useRef(new Animated.Value(1)).current;
+  // useState (not useRef) so the Animated.Value is created once without reading a ref during render.
+  const [scale] = useState(() => new Animated.Value(1));
   const reduced = useReducedMotion();
 
   const animateTo = (toValue: number) => {
