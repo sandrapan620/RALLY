@@ -1,5 +1,6 @@
-import { Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 
+import { AppText, Button } from '@/components/ui';
 import { setPreviewRole, type PreviewRole } from '@/lib/devRole';
 import { strings } from '@/lib/strings';
 
@@ -9,18 +10,16 @@ const roles: PreviewRole[] = ['volunteer', 'lead', 'manager'];
 export function DevRoleSwitcher() {
   return (
     <View className="mt-6 gap-3">
-      <Text className="text-lg font-semibold text-black">{strings.placeholder.devNavTitle}</Text>
-      <Text className="text-base text-neutral-600">{strings.placeholder.devNavHint}</Text>
+      <AppText variant="headline">{strings.placeholder.devNavTitle}</AppText>
+      <AppText tone="ink2">{strings.placeholder.devNavHint}</AppText>
       {roles.map((role) => (
-        <Pressable
+        <Button
           key={role}
+          label={strings.roles[role]}
           onPress={() => setPreviewRole(role)}
-          accessibilityRole="button"
           accessibilityLabel={strings.a11y.openRole(strings.roles[role])}
-          className="min-h-[48px] items-center justify-center rounded-full bg-black px-6 active:opacity-80"
-        >
-          <Text className="text-base font-semibold text-white">{strings.roles[role]}</Text>
-        </Pressable>
+          fullWidth
+        />
       ))}
     </View>
   );
