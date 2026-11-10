@@ -43,18 +43,31 @@ Update this section if the scripts change.
 
 ```bash
 npm install                      # install
+npx expo install <package>       # ALWAYS use this to add packages (picks SDK-compatible versions)
 npx expo start                   # run the app (use a development build, not Expo Go, for push)
-npm run lint                     # ESLint
+npx expo start --go --tunnel     # open in Expo Go on campus Wi-Fi (no Apple account needed)
+npx expo start --clear           # after changing babel/metro/tailwind config
+npm run lint                     # ESLint (expo lint)
 npm run typecheck                # tsc --noEmit
+npx expo-doctor                  # check packages and config after changing either
 npx supabase start               # local Supabase (Docker)
 npx supabase db reset            # rebuild local DB from migrations + seed
 npx supabase migration new <name>   # new migration file
 npx supabase gen types typescript --local > lib/database.types.ts   # after every schema change
 npx supabase test db             # pgTAP tests in supabase/tests
 npx supabase functions serve     # run Edge Functions locally
-eas build --profile development --platform all
-eas update --channel preview --message "<what changed>"
+npx eas-cli@latest build --profile development --platform all
+npx eas-cli@latest update --channel preview --message "<what changed>"   # needs expo-updates (not installed yet)
 ```
+
+How each config file works: `docs/setup.md`.
+
+## Expo specifics
+
+- We're on **Expo SDK 58**. Expo ships breaking changes every SDK, so don't trust your memory of its APIs. Check the versioned docs at `https://docs.expo.dev/versions/v58.0.0/`, or the index at https://docs.expo.dev/llms.txt.
+- `ios/` and `android/` are generated at build time (Continuous Native Generation). Never create or edit them. Configure native behavior in `app.config.ts` and config plugins.
+- After adding a package with native code, everyone needs a new development build.
+- Prefer Expo SDK modules over third-party libraries.
 
 ## Folder layout
 
@@ -182,3 +195,10 @@ A task is done when:
 - Supabase's built-in email has low sending limits; sign-in codes go through the custom SMTP provider (Resend).
 - Time zones: store `timestamptz`, compare in the database, display in the event's `timezone`. Test shifts that cross midnight.
 - Realtime only sends changes for tables added to the `supabase_realtime` publication, and RLS still applies to what each user receives.
+- NativeWind 4 needs Tailwind **3.4**. Don't upgrade to Tailwind 4.
+- `babel-preset-expo` must be a direct dev dependency. Otherwise bundling fails with "Cannot find module 'babel-preset-expo'".
+- The role groups `(volunteer)`, `(lead)` and `(manager)` reuse route names, so `/chat` exists in all three. `app/_layout.tsx` uses `Stack.Protected` so only one role group is reachable at a time. Keep it that way when wiring real auth.
+- On a real phone, `127.0.0.1` means the phone itself. To reach local Supabase, set `EXPO_PUBLIC_SUPABASE_URL` to your computer's local network IP.
+- `expo-dev-client` is installed, so plain `npx expo start` serves a QR code for a development build. Use `--go` to open the app in Expo Go instead.
+- Campus Wi-Fi blocks the phone from reaching the laptop: the QR code opens Safari and never loads. Add `--tunnel`, or put the laptop on the phone's hotspot. "Gateway timeout" in Expo Go means the dev server isn't running or is still bundling; check Terminal, then reload.
+- Env vars must start with `EXPO_PUBLIC_`. Supabase's Next.js guide uses `NEXT_PUBLIC_`, which Expo ignores. `@supabase/ssr` is for web apps only; don't add it.
