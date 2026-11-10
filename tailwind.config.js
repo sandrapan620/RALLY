@@ -1,15 +1,17 @@
 /**
  * NativeWind / Tailwind config.
- * Minimal on FE-01. DS-02 replaces this file so the theme is imported from
- * lib/theme.ts — don't add colors or sizes here.
+ * All design values come from lib/theme.ts (Tailwind loads TS imports via jiti).
+ * Don't add hex colors or sizes here — add them to lib/theme.ts.
  *
  * @type {import('tailwindcss').Config}
  */
+const { tailwindTheme } = require('./lib/theme');
+
 module.exports = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   presets: [require('nativewind/preset')],
   theme: {
-    extend: {},
+    extend: tailwindTheme,
   },
   plugins: [],
 };

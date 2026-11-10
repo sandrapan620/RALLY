@@ -202,3 +202,5 @@ A task is done when:
 - `expo-dev-client` is installed, so plain `npx expo start` serves a QR code for a development build. Use `--go` to open the app in Expo Go instead.
 - Campus Wi-Fi blocks the phone from reaching the laptop: the QR code opens Safari and never loads. Add `--tunnel`, or put the laptop on the phone's hotspot. "Gateway timeout" in Expo Go means the dev server isn't running or is still bundling; check Terminal, then reload.
 - Env vars must start with `EXPO_PUBLIC_`. Supabase's Next.js guide uses `NEXT_PUBLIC_`, which Expo ignores. `@supabase/ssr` is for web apps only; don't add it.
+- Design tokens live only in `lib/theme.ts`. `tailwind.config.js` imports them, so don't retype values. Follow the rules in `docs/design-system.md`. In particular, coral is brand-only and never a status color, because it looks red.
+- React Native can't set variable-font axes. The "cursive" Geologica headline font is a static file, `assets/fonts/GeologicaCursive-SemiBold.ttf`, loaded through `useRallyFonts()` in `lib/fonts.ts`. Use `font-display` or `AppText`. Don't use `fontVariationSettings`.

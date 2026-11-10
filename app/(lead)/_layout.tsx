@@ -1,11 +1,12 @@
 import { Tabs } from 'expo-router';
 
 import { strings } from '@/lib/strings';
+import { tabScreenOptions } from '@/lib/tabBar';
 
 /** Lead tabs. Icons and the floating tab bar come with the design-system screens. */
 export default function LeadLayout() {
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
+    <Tabs screenOptions={tabScreenOptions}>
       <Tabs.Screen name="index" options={{ title: strings.screens.home }} />
       <Tabs.Screen name="tasks" options={{ title: strings.screens.tasks }} />
       <Tabs.Screen name="group" options={{ title: strings.screens.group }} />
