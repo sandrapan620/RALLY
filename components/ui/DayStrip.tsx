@@ -42,7 +42,7 @@ export function DayStrip({ days, selectedKey, onSelect }: DayStripProps) {
             wrapperStyle={{ flex: 1 }}
             className={`min-h-[64px] items-center justify-center gap-0.5 rounded-tile ${selected ? 'bg-coral' : ''}`}
           >
-            <AppText variant="caption" tone={selected ? 'ink' : 'ink3'} className="font-body-medium">
+            <AppText variant="caption" tone={selected ? 'ink' : 'ink2'} className="font-body-medium">
               {d.weekday}
             </AppText>
             <AppText variant="headline" numeric>

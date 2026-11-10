@@ -21,7 +21,7 @@ export function TextField({ label, help, error, onFocus, onBlur, ...rest }: Text
       <TextInput
         {...rest}
         accessibilityLabel={rest.accessibilityLabel ?? label}
-        placeholderTextColor={colors.ink3}
+        placeholderTextColor={colors.ink2}
         onFocus={(e) => {
           setFocused(true);
           onFocus?.(e);

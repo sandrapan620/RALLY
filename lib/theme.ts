@@ -26,6 +26,7 @@ export const palette = {
   white: '#FFFFFF',
   ink: '#2A2420',
   ink2: '#6A5F57',
+  /** Disabled controls only: 2.8:1 on cream, below WCAG AA for text. Use ink2 for secondary text. */
   ink3: '#A0948A',
   ink4: '#3D3530',
   line: '#F1E4D9',

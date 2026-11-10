@@ -40,7 +40,7 @@ export function NotificationRow({ emoji, title, body, time, unread = false, onPr
         ) : null}
       </View>
       {time ? (
-        <AppText variant="caption" tone="ink3">
+        <AppText variant="caption" tone="ink2">
           {time}
         </AppText>
       ) : null}

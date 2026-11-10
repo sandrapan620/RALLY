@@ -11,9 +11,12 @@ Chosen 2026-11-05 from three options built from the Figma "Design Inspo" board
 
 ## Rules
 
+These put PRD section 4.4 (design principles) into practice: glanceable in sunlight and crowds, urgency has its own color, celebrate rather than nag, English first, and accessible to **WCAG 2.2 AA**.
+
 1. **Red is only for incidents and severity.** Use `danger`, `severity-*`, and `Button variant="danger"` only for incidents.
 2. **Coral is brand only.** It's for the mascot and the selected day in `DayStrip`. Coral looks red, so it is **never** a status color.
-3. **Points use yellow (`points`). Success uses green (`success`).** Never show lost points.
+3. **Points use yellow (`points`). Success uses green (`success`).**
+   **Celebrate, don't nag:** show progress and points earned. Never show lost points, and never show no-shows to volunteers.
 4. **Never use color alone.** Every status has a symbol or a word: `SeverityChip` shows ○ ◐ ▲ ◆ plus a label, and `Chip` takes a `glyph`.
 5. **Contrast pairings:**
 
@@ -23,11 +26,18 @@ Chosen 2026-11-05 from three options built from the Figma "Design Inspo" board
    | `accent` #7A9C58 | `onAccent` ink | ~4.9:1. White on sage is only 3.1:1, so don't use it. |
    | `peach`, `coral`, `points` | `ink` | |
    | `inverse` | `onInverse` | |
+   | `bg` cream | `ink2` #6A5F57 (secondary text) | 5.9:1 |
+   | `bg` cream | `ink3` #A0948A | **2.8:1, fails AA.** Disabled controls only, which WCAG exempts. Never use it for times, labels or placeholders. |
+   | `coral` | white | 2.7:1, fails. Put `ink` on coral instead. |
+
+   Every text pair must reach 4.5:1, or 3:1 for text 24 pt and larger and for icons and borders.
 
 6. **Touch targets are at least 48 px** (`min-h-touch`). Large buttons are 52 px (`min-h-button-lg`).
 7. **Body text is at least 16 pt.** `caption` (13 pt) is for metadata only, never instructions.
-8. **One `PriorityBanner` per screen.** It's the high-contrast floating block for the most urgent item.
-9. **Emoji icons for notifications**, so new info is quick to recognize.
+8. **The primary action sits at the bottom, within thumb reach.** Use `BottomActionBar`, pinned below the scrolling content, with one `primary` Button. If there's a secondary action, put a `ghost` Button under it.
+9. **Every control has a screen-reader label and role.** All text comes from `lib/strings.ts` (English only for now).
+10. **One `PriorityBanner` per screen.** It's the high-contrast floating block for the most urgent item.
+11. **Emoji icons for notifications**, so new info is quick to recognize.
 
 ## Type
 
@@ -81,6 +91,8 @@ After rebuilding, rename the font in its `name` table, as the original build did
 | Component | Use |
 | --- | --- |
 | `AppText` | All text. Props: `variant`, `tone`, `numeric`. |
+| `ScreenBackground` | The blush → cream → sage gradient behind every screen. |
+| `BottomActionBar` | Pins a screen's primary action at the bottom, above the home indicator. |
 | `Button` | Variants: `primary`, `accent`, `secondary`, `ghost`, `danger` (incidents only). Sizes: `lg` 52 / `md` 48. Also takes `loading`. |
 | `IconButton` | 48 × 48 round button. `accessibilityLabel` is required. |
 | `PressableScale` | Base touchable with press feedback. Build new touchables on it. |
@@ -97,7 +109,7 @@ After rebuilding, rename the font in its `name` table, as the original build did
 
 ## Not done yet
 
-- **Gradient background** (`backgroundGradient`) needs `expo-linear-gradient`. It isn't approved yet, so screens use the solid `bg-bg`.
 - **Mascot (blob)** needs `react-native-svg` or a PNG asset, plus final art.
-- **Floating tab bar and bottom sheet** are waiting on the Expo Router setup.
+- **Floating tab bar with icons, and the bottom sheet:** these come with the real Home screens. The tab bar already uses theme colors (`lib/tabBar.ts`).
+- **Red "Report incident" button on every volunteer and lead screen** (PRD 4.1): this belongs to the incident task.
 - **Dark mode** is not designed yet.

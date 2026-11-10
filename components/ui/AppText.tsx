@@ -17,6 +17,7 @@ const variantClass: Record<TypeVariant, string> = {
 const toneClass = {
   ink: 'text-ink',
   ink2: 'text-ink2',
+  /** Disabled only; fails AA contrast for readable text. */
   ink3: 'text-ink3',
   onPrimary: 'text-onPrimary',
   onAccent: 'text-onAccent',

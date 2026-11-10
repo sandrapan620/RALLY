@@ -1,4 +1,5 @@
 export * from './AppText';
+export * from './BottomActionBar';
 export * from './Button';
 export * from './Card';
 export * from './Chip';
