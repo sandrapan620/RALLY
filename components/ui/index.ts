@@ -3,6 +3,7 @@ export * from './BottomActionBar';
 export * from './Button';
 export * from './Card';
 export * from './Chip';
+export * from './ChoiceRow';
 export * from './CodeInput';
 export * from './DayStrip';
 export * from './EmptyState';
