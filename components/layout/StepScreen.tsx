@@ -25,7 +25,10 @@ type StepScreenProps = {
  * thumb reach above the keyboard.
  */
 export function StepScreen({ title, body, emoji, nav = 'back', children, actions }: StepScreenProps) {
-  const showNav = nav !== 'none' && router.canGoBack();
+  const showNav = nav !== 'none';
+  // Checked on press, not during render: reading navigation state while rendering warns and can be stale.
+  // A deep link (e.g. an invite opening /join-event) can be the first screen, so fall back to the start.
+  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   return (
     <ScreenBackground>
@@ -35,7 +38,7 @@ export function StepScreen({ title, body, emoji, nav = 'back', children, actions
             {showNav ? (
               <IconButton
                 icon={<AppText variant="headline">{nav === 'close' ? '✕' : '←'}</AppText>}
-                onPress={() => router.back()}
+                onPress={leave}
                 accessibilityLabel={nav === 'close' ? strings.ui.close : strings.onboarding.back}
               />
             ) : null}
