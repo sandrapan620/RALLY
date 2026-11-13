@@ -9,7 +9,8 @@ import { useEffect } from 'react';
 import { usePreviewRole } from '@/lib/devRole';
 import { useRallyFonts } from '@/lib/fonts';
 import { queryClient } from '@/lib/queryClient';
-import { colors } from '@/lib/theme';
+import { strings } from '@/lib/strings';
+import { colors, fonts } from '@/lib/theme';
 
 // Keep the splash screen up until the fonts are ready, so text never flashes in the system font.
 SplashScreen.preventAutoHideAsync();
@@ -39,6 +40,10 @@ export default function RootLayout() {
         screenOptions={{
           headerShown: false,
           headerTintColor: colors.primary,
+          headerStyle: { backgroundColor: colors.bg },
+          headerShadowVisible: false,
+          headerTitleStyle: { fontFamily: fonts.bodySemibold, color: colors.ink },
+          headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: colors.bg },
         }}
       >
@@ -57,7 +62,9 @@ export default function RootLayout() {
         </Stack.Protected>
 
         <Stack.Protected guard={signedIn}>
+          <Stack.Screen name="schedule" options={{ headerShown: true, title: strings.schedule.title }} />
           <Stack.Screen name="shift/[id]" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="cant-make-it/[id]" options={{ presentation: 'modal' }} />
           <Stack.Screen name="task/[id]" options={{ headerShown: true, title: '' }} />
           <Stack.Screen name="incident/new" options={{ presentation: 'modal' }} />
           <Stack.Screen name="incident/[id]" options={{ headerShown: true, title: '' }} />
