@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router';
 
-/** "/" while signed out goes to sign-in. */
+/** "/" while signed out opens onboarding. */
 export default function AuthIndex() {
-  return <Redirect href="/sign-in" />;
+  return <Redirect href="/welcome" />;
 }
