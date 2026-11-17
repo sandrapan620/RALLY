@@ -1,6 +1,5 @@
-import { Placeholder } from '@/components/Placeholder';
-import { strings } from '@/lib/strings';
+import { ChatThread } from '@/components/chat/ChatThread';
 
 export default function Screen() {
-  return <Placeholder title={strings.screens.conversation} route="/chat/[conversationId]" />;
+  return <ChatThread />;
 }
