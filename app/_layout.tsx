@@ -5,7 +5,9 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { View } from 'react-native';
 
+import { ReportIncidentShortcut } from '@/components/ReportIncidentShortcut';
 import { usePreviewRole } from '@/lib/devRole';
 import { useRallyFonts } from '@/lib/fonts';
 import { queryClient } from '@/lib/queryClient';
@@ -35,36 +37,39 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <StatusBar style="dark" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          headerTintColor: colors.primary,
-          contentStyle: { backgroundColor: colors.bg },
-        }}
-      >
-        <Stack.Protected guard={!signedIn}>
-          <Stack.Screen name="(auth)" />
-        </Stack.Protected>
+      <View className="flex-1">
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            headerTintColor: colors.primary,
+            contentStyle: { backgroundColor: colors.bg },
+          }}
+        >
+          <Stack.Protected guard={!signedIn}>
+            <Stack.Screen name="(auth)" />
+          </Stack.Protected>
 
-        <Stack.Protected guard={role === 'volunteer'}>
-          <Stack.Screen name="(volunteer)" />
-        </Stack.Protected>
-        <Stack.Protected guard={role === 'lead'}>
-          <Stack.Screen name="(lead)" />
-        </Stack.Protected>
-        <Stack.Protected guard={role === 'manager'}>
-          <Stack.Screen name="(manager)" />
-        </Stack.Protected>
+          <Stack.Protected guard={role === 'volunteer'}>
+            <Stack.Screen name="(volunteer)" />
+          </Stack.Protected>
+          <Stack.Protected guard={role === 'lead'}>
+            <Stack.Screen name="(lead)" />
+          </Stack.Protected>
+          <Stack.Protected guard={role === 'manager'}>
+            <Stack.Screen name="(manager)" />
+          </Stack.Protected>
 
-        <Stack.Protected guard={signedIn}>
-          <Stack.Screen name="shift/[id]" options={{ headerShown: true, title: '' }} />
-          <Stack.Screen name="task/[id]" options={{ headerShown: true, title: '' }} />
-          <Stack.Screen name="incident/new" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="incident/[id]" options={{ headerShown: true, title: '' }} />
-          <Stack.Screen name="chat/[conversationId]" options={{ headerShown: true, title: '' }} />
-          <Stack.Screen name="check-in" options={{ presentation: 'fullScreenModal' }} />
-        </Stack.Protected>
-      </Stack>
+          <Stack.Protected guard={signedIn}>
+            <Stack.Screen name="shift/[id]" options={{ headerShown: true, title: '' }} />
+            <Stack.Screen name="task/[id]" options={{ headerShown: true, title: '' }} />
+            <Stack.Screen name="incident/new" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="incident/[id]" options={{ headerShown: true, title: '' }} />
+            <Stack.Screen name="chat/[conversationId]" options={{ headerShown: true, title: '' }} />
+            <Stack.Screen name="check-in" options={{ presentation: 'fullScreenModal' }} />
+          </Stack.Protected>
+        </Stack>
+        <ReportIncidentShortcut role={role} />
+      </View>
     </QueryClientProvider>
   );
 }
