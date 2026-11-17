@@ -31,6 +31,7 @@ export const strings = {
     profile: 'Profile',
     group: 'Group',
     shifts: 'Shifts',
+    shiftsTasks: 'Shifts & tasks',
     incidents: 'Incidents',
     shift: 'Shift',
     task: 'Task',

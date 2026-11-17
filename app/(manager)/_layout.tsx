@@ -8,7 +8,7 @@ export default function ManagerLayout() {
   return (
     <Tabs screenOptions={tabScreenOptions}>
       <Tabs.Screen name="index" options={{ title: strings.screens.dashboard }} />
-      <Tabs.Screen name="shifts" options={{ title: strings.screens.shifts }} />
+      <Tabs.Screen name="shifts" options={{ title: strings.screens.shiftsTasks }} />
       <Tabs.Screen name="incidents" options={{ title: strings.screens.incidents }} />
       <Tabs.Screen name="chat" options={{ title: strings.screens.chat }} />
       <Tabs.Screen name="profile" options={{ title: strings.screens.profile }} />
