@@ -1,6 +1,5 @@
-import { Placeholder } from '@/components/Placeholder';
-import { strings } from '@/lib/strings';
+import { ChatInbox } from '@/components/chat/ChatInbox';
 
 export default function Screen() {
-  return <Placeholder title={strings.screens.chat} route="/(volunteer)/chat" />;
+  return <ChatInbox role="volunteer" />;
 }
