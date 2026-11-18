@@ -23,6 +23,12 @@ export function isToday(iso: string): boolean {
   return dayKey(iso) === dayKey(new Date());
 }
 
+export function isYesterday(iso: string): boolean {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return dayKey(iso) === dayKey(d);
+}
+
 export function formatTime(iso: string): string {
   return time.format(new Date(iso));
 }
@@ -54,4 +60,9 @@ export function weekDays(start: Date, shiftDays: Set<string>, count = 7): DayStr
       hasShift: shiftDays.has(key),
     };
   });
+}
+
+/** Inbox / message timestamp: the time today, otherwise the short date. */
+export function formatMessageTime(iso: string): string {
+  return isToday(iso) ? formatTime(iso) : formatDayShort(iso);
 }
