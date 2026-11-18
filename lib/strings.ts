@@ -36,6 +36,7 @@ export const strings = {
     shift: 'Shift',
     task: 'Task',
     newIncident: 'Report an incident',
+    reportShort: 'Report',
     incident: 'Incident',
     conversation: 'Conversation',
     checkIn: 'Check in',

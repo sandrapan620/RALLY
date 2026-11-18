@@ -52,7 +52,7 @@ export default function VolunteerHome() {
     <ScreenBackground>
       <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
         <ScrollView
-          contentContainerClassName="gap-6 pb-8 pt-4"
+          contentContainerClassName="gap-6 pb-24 pt-4"
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refetchAll} tintColor={colors.primary} />}
         >
           <View className="px-4">
