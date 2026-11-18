@@ -12,6 +12,8 @@ type StepScreenProps = {
   body?: string;
   /** Large emoji above the title for status screens (pending, sent). */
   emoji?: string;
+  /** Onboarding position, shown as "Step 2 of 7" above the title. */
+  step?: { current: number; total: number };
   /** Top-left control: back (pushed steps), close (modals) or none. */
   nav?: 'back' | 'close' | 'none';
   children?: ReactNode;
@@ -24,7 +26,7 @@ type StepScreenProps = {
  * a way out, a title, one line, content, and the primary action pinned within
  * thumb reach above the keyboard.
  */
-export function StepScreen({ title, body, emoji, nav = 'back', children, actions }: StepScreenProps) {
+export function StepScreen({ title, body, emoji, step, nav = 'back', children, actions }: StepScreenProps) {
   const showNav = nav !== 'none';
   // Checked on press, not during render: reading navigation state while rendering warns and can be stale.
   // A deep link (e.g. an invite opening /join-event) can be the first screen, so fall back to the start.
@@ -49,6 +51,11 @@ export function StepScreen({ title, body, emoji, nav = 'back', children, actions
             keyboardShouldPersistTaps="handled"
           >
             <View className="gap-2">
+              {step ? (
+                <AppText variant="label" tone="ink2">
+                  {strings.onboarding.step(step.current, step.total)}
+                </AppText>
+              ) : null}
               {emoji ? (
                 <AppText variant="display" importantForAccessibility="no">
                   {emoji}

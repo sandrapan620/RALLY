@@ -5,6 +5,7 @@ import { StepScreen } from '@/components/layout/StepScreen';
 import { Button, TextField } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
 import { useSendCode } from '@/lib/queries/onboarding';
+import { onboardingStep } from '@/lib/onboardingSteps';
 import { strings } from '@/lib/strings';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -30,6 +31,7 @@ export default function SignIn() {
 
   return (
     <StepScreen
+      step={onboardingStep('signIn')}
       title={s.title}
       actions={<Button label={s.send} onPress={submit} loading={sendCode.isPending} fullWidth />}
     >

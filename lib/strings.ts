@@ -44,10 +44,16 @@ export const strings = {
   },
   onboarding: {
     back: 'Back',
+    step: (current: number, total: number) => `Step ${current} of ${total}`,
     welcome: {
       tagline: 'Show up. Earn points.',
       start: 'Get started',
       preview: 'Preview a role',
+      features: [
+        { emoji: '📅', title: 'Know where to be', body: 'See your shifts and check in at the venue.' },
+        { emoji: '🤝', title: 'Help your team', body: 'Keep up with tasks and messages from your group.' },
+        { emoji: '⭐', title: 'See your impact', body: 'Earn points for every shift and task.' },
+      ],
     },
     email: {
       title: 'Your email',
@@ -81,8 +87,8 @@ export const strings = {
       continue: 'Continue',
       options: {
         volunteer: { title: 'Volunteer', body: 'Work shifts and tasks' },
-        lead: { title: 'Lead', body: 'Run a group' },
-        manager: { title: 'Manager', body: 'Run the venue' },
+        lead: { title: 'Lead', body: 'Run a group · needs manager approval' },
+        manager: { title: 'Manager', body: 'Run the venue · needs manager approval' },
       },
     },
     pending: {
@@ -98,7 +104,8 @@ export const strings = {
     },
     notifications: {
       title: 'Turn on alerts?',
-      body: 'Shift changes and swap requests.',
+      body: 'We’ll only alert you about things that need you:',
+      examples: ['Shift changes and swap requests', 'Announcements from your manager', 'Direct messages'],
       allow: 'Turn on',
       skip: 'Not now',
     },

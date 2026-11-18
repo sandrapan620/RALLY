@@ -6,6 +6,7 @@ import { StepScreen } from '@/components/layout/StepScreen';
 import { Button, ChoiceRow } from '@/components/ui';
 import type { RequestedRole } from '@/lib/mock/api';
 import { useRequestRole } from '@/lib/queries/onboarding';
+import { onboardingStep } from '@/lib/onboardingSteps';
 import { strings } from '@/lib/strings';
 
 const roles: { role: RequestedRole; emoji: string }[] = [
@@ -33,6 +34,7 @@ export default function RoleRequest() {
 
   return (
     <StepScreen
+      step={onboardingStep('roleRequest')}
       title={s.title}
       actions={<Button label={s.continue} onPress={submit} loading={request.isPending} fullWidth />}
     >

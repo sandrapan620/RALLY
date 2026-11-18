@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DevRoleSwitcher } from '@/components/DevRoleSwitcher';
-import { AppText, BottomActionBar, Button, ScreenBackground } from '@/components/ui';
+import { AppText, BottomActionBar, Button, Card, ScreenBackground } from '@/components/ui';
 import { strings } from '@/lib/strings';
 
 /** Welcome: the first screen a signed-out person sees. */
@@ -22,6 +22,21 @@ export default function Welcome() {
           <AppText variant="title2" tone="ink2">
             {s.tagline}
           </AppText>
+          <View className="gap-3 pt-6">
+            {s.features.map((feature) => (
+              <Card key={feature.title} className="flex-row items-center gap-4">
+                <View className="h-12 w-12 items-center justify-center rounded-input bg-accentSoft">
+                  <AppText variant="title2" importantForAccessibility="no">
+                    {feature.emoji}
+                  </AppText>
+                </View>
+                <View className="flex-1 gap-1">
+                  <AppText variant="headline">{feature.title}</AppText>
+                  <AppText tone="ink2">{feature.body}</AppText>
+                </View>
+              </Card>
+            ))}
+          </View>
           {/* TEMPORARY (FE-01): jump straight into a role until real sign-in exists. */}
           {__DEV__ && showPreview ? <DevRoleSwitcher /> : null}
         </ScrollView>

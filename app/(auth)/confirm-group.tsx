@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { StepScreen } from '@/components/layout/StepScreen';
 import { AppText, Button, Card, ErrorState, LoadingState } from '@/components/ui';
 import { useMyGroup } from '@/lib/queries/onboarding';
+import { onboardingStep } from '@/lib/onboardingSteps';
 import { strings } from '@/lib/strings';
 
 /** Group confirmation. Joining the group also joins its chat channel (BE-07). */
@@ -13,6 +14,7 @@ export default function ConfirmGroup() {
 
   return (
     <StepScreen
+      step={onboardingStep('confirmGroup')}
       emoji="🎉"
       title={s.title}
       actions={

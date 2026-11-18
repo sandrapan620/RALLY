@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { StepScreen } from '@/components/layout/StepScreen';
 import { AppText, Button, Card } from '@/components/ui';
 import { useConfirmAge } from '@/lib/queries/onboarding';
+import { onboardingStep } from '@/lib/onboardingSteps';
 import { strings } from '@/lib/strings';
 
 /** 18+ confirmation (PRD 2). Under-18s stop here, so no minors' data is collected. */
@@ -15,6 +16,7 @@ export default function ConfirmAge() {
 
   return (
     <StepScreen
+      step={onboardingStep('confirmAge')}
       title={s.title}
       body={s.body}
       actions={
