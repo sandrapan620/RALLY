@@ -59,7 +59,7 @@ export default function TasksScreen() {
           </View>
 
           {list.length === 0 ? (
-            <EmptyState emoji="✅" title={s.emptyTitle} body={s.emptyBody} />
+            <EmptyState title={s.emptyTitle} body={s.emptyBody} />
           ) : (
             <>
               <Card tone="highlight">

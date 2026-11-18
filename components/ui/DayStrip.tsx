@@ -22,10 +22,14 @@ export type DayStripProps = {
   onSelect: (key: string) => void;
 };
 
-/** Week strip at the top of the schedule. Selected day is coral (brand, not status). */
+/**
+ * Week strip for the Home calendar. The selected day's number sits in a coral
+ * circle (brand, not status). A dot under the number marks days with shifts;
+ * it's hidden on the selected day, whose shifts are listed below the strip.
+ */
 export function DayStrip({ days, selectedKey, onSelect }: DayStripProps) {
   return (
-    <View className="flex-row gap-1 px-4" accessibilityRole="tablist">
+    <View className="flex-row gap-1" accessibilityRole="tablist">
       {days.map((d) => {
         const selected = d.key === selectedKey;
         const a11y = [d.a11yDate, d.hasShift ? strings.ui.dayHasShift : null]
@@ -40,17 +44,17 @@ export function DayStrip({ days, selectedKey, onSelect }: DayStripProps) {
             accessibilityState={{ selected }}
             pressedScale={0.95}
             wrapperStyle={{ flex: 1 }}
-            className={`min-h-[64px] items-center justify-center gap-0.5 rounded-tile ${selected ? 'bg-coral' : ''}`}
+            className="min-h-[72px] items-center justify-center gap-1"
           >
-            <AppText variant="caption" tone={selected ? 'ink' : 'ink2'} className="font-body-medium">
+            <AppText variant="caption" tone="ink2" className="font-body-medium">
               {d.weekday}
             </AppText>
-            <AppText variant="headline" numeric>
-              {d.day}
-            </AppText>
-            <View
-              className={`h-1.5 w-1.5 rounded-pill ${selected ? 'bg-ink' : 'bg-accent'} ${d.hasShift ? '' : 'opacity-0'}`}
-            />
+            <View className={`h-10 w-10 items-center justify-center rounded-pill ${selected ? 'bg-coral' : ''}`}>
+              <AppText variant="headline" numeric>
+                {d.day}
+              </AppText>
+            </View>
+            <View className={`h-1.5 w-1.5 rounded-pill bg-accent ${d.hasShift && !selected ? '' : 'opacity-0'}`} />
           </PressableScale>
         );
       })}

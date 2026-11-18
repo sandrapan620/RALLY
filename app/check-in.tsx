@@ -53,7 +53,7 @@ export default function CheckInScreen() {
   if (!shift.today) {
     return (
       <Frame onClose={close}>
-        <EmptyState emoji="🗓️" title={s.noShiftTitle} body={s.noShiftBody} />
+        <EmptyState title={s.noShiftTitle} body={s.noShiftBody} />
       </Frame>
     );
   }

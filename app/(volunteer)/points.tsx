@@ -1,6 +1,7 @@
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
 import { AppText, Card, EmptyState, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
 import { formatDayShort } from '@/lib/format';
 import { usePoints } from '@/lib/queries/home';
@@ -44,12 +45,10 @@ export default function PointsScreen() {
     <ScreenBackground>
       <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
         <ScrollView
-          contentContainerClassName="gap-5 px-5 pb-24 pt-4"
+          contentContainerClassName={TAB_SCREEN_CONTENT}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.primary} />}
         >
-          <AppText variant="title1" accessibilityRole="header">
-            {s.title}
-          </AppText>
+          <ScreenHeader title={s.title} />
 
           <Card tone="highlight" className="items-center gap-1 py-7">
             <AppText variant="label">{s.balanceLabel}</AppText>
@@ -65,7 +64,7 @@ export default function PointsScreen() {
           <View className="gap-3">
             <AppText variant="title2">{s.historyTitle}</AppText>
             {history.data.length === 0 ? (
-              <EmptyState emoji="⭐" title={s.emptyTitle} body={s.emptyBody} />
+              <EmptyState title={s.emptyTitle} body={s.emptyBody} />
             ) : (
               history.data.map((entry) => (
                 <Card key={entry.id} className="flex-row items-center justify-between gap-4">

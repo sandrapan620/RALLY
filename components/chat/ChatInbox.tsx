@@ -3,6 +3,7 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ConversationRow } from '@/components/chat/ConversationRow';
+import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
 import { AppText, Button, EmptyState, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
 import type { Conversation } from '@/lib/mock/chat';
 import { useConversations } from '@/lib/queries/chat';
@@ -41,7 +42,7 @@ export function ChatInbox() {
     <ScreenBackground>
       <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
         <ScrollView
-          contentContainerClassName="gap-5 px-5 pb-24 pt-4"
+          contentContainerClassName={TAB_SCREEN_CONTENT}
           refreshControl={
             <RefreshControl
               refreshing={conversations.isRefetching}
@@ -50,15 +51,13 @@ export function ChatInbox() {
             />
           }
         >
-          <View className="flex-row items-center justify-between gap-3">
-            <AppText variant="title1" accessibilityRole="header">
-              {s.title}
-            </AppText>
-            <Button label={s.newMessage} onPress={() => router.push('/chat/new')} size="md" />
-          </View>
+          <ScreenHeader
+            title={s.title}
+            accessory={<Button label={s.newMessage} onPress={() => router.push('/chat/new')} size="md" />}
+          />
 
           {list.length === 0 ? (
-            <EmptyState emoji="💬" title={s.emptyTitle} body={s.emptyBody} />
+            <EmptyState title={s.emptyTitle} body={s.emptyBody} />
           ) : null}
 
           {channels.length > 0 ? (

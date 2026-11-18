@@ -40,7 +40,7 @@ export default function ShiftDetails() {
   if (!shift.data) {
     return (
       <ScreenBackground>
-        <EmptyState emoji="🔍" title={s.notFound} />
+        <EmptyState title={s.notFound} />
       </ScreenBackground>
     );
   }

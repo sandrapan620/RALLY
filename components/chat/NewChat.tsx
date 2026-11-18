@@ -69,7 +69,7 @@ export function NewChat() {
           />
 
           {matches.length === 0 ? (
-            <EmptyState emoji="🔍" title={s.noPeopleTitle} body={s.noPeopleBody} />
+            <EmptyState title={s.noPeopleTitle} body={s.noPeopleBody} />
           ) : (
             <View className="gap-2">
               {matches.map((person) => (
