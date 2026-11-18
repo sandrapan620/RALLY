@@ -7,6 +7,8 @@ const tones = {
   primary: { bg: 'bg-primary', text: 'onPrimary' as TextTone },
   peach: { bg: 'bg-peach', text: 'ink' as TextTone },
   sage: { bg: 'bg-accentSoft', text: 'ink' as TextTone },
+  /** Points are always yellow (design-system rule 3). */
+  points: { bg: 'bg-points', text: 'ink' as TextTone },
 } as const;
 
 export type FolderCardProps = {

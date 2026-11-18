@@ -97,7 +97,8 @@ After rebuilding, rename the font in its `name` table, as the original build did
 | `IconButton` | 48 × 48 round button. `accessibilityLabel` is required. |
 | `PressableScale` | Base touchable with press feedback. Build new touchables on it. |
 | `Card` | Tones: `default` (white with shadow), `highlight` (the current shift), `muted`. |
-| `FolderCard` | Large folder-style tile for a headline number. Use them in pairs. |
+| `FolderCard` | Large folder-style tile for a headline number. Use them in pairs. Tones: `primary`, `peach`, `sage`, `points` (yellow, for points only). |
+| `ChoiceRow` | One option in a single-choice list (role request, drop reason). Selected shows a border, a tint and a ✓. Wrap the list in `accessibilityRole="radiogroup"`. |
 | `Chip` | Read-only status: `neutral`, `next`, `success`, `points`, `warn`. Takes a `glyph`. |
 | `SeverityChip` | Incident severity. `provisional` adds a dashed border until a manager confirms. |
 | `TextField` | Labeled input with `help` text and an inline `error`. |
@@ -106,6 +107,14 @@ After rebuilding, rename the font in its `name` table, as the original build did
 | `PriorityBanner` | High-contrast block for the single most urgent item. |
 | `NotificationRow` | Notification with an emoji icon, text, time and an unread dot. |
 | `LoadingState` / `EmptyState` / `ErrorState` | Shared states that every data screen needs. |
+
+## Layouts (`components/layout`)
+
+| Layout | Use |
+| --- | --- |
+| `StepScreen` | Single-task screens (onboarding steps, the "Can't make it" sheet): back or close, a title, at most one line, content, and the primary action pinned at the bottom above the keyboard. |
+
+**Copy:** keep it short. One title, at most one helper line, one primary action per screen.
 
 ## Not done yet
 
