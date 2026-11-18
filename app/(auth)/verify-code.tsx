@@ -6,6 +6,7 @@ import { StepScreen } from '@/components/layout/StepScreen';
 import { Button, CodeInput } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
 import { useSendCode, useVerifyCode } from '@/lib/queries/onboarding';
+import { onboardingStep } from '@/lib/onboardingSteps';
 import { strings } from '@/lib/strings';
 
 const LENGTH = 6;
@@ -27,6 +28,7 @@ export default function VerifyCode() {
 
   return (
     <StepScreen
+      step={onboardingStep('verifyCode')}
       title={s.title}
       actions={
         <>

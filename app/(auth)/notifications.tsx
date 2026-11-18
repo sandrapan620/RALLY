@@ -1,8 +1,9 @@
 import { View } from 'react-native';
 
 import { StepScreen } from '@/components/layout/StepScreen';
-import { Button } from '@/components/ui';
+import { AppText, Button, Card } from '@/components/ui';
 import { setPreviewRole } from '@/lib/devRole';
+import { onboardingStep } from '@/lib/onboardingSteps';
 import { strings } from '@/lib/strings';
 
 /**
@@ -17,6 +18,7 @@ export default function Notifications() {
 
   return (
     <StepScreen
+      step={onboardingStep('notifications')}
       emoji="🔔"
       title={s.title}
       body={s.body}
@@ -28,6 +30,12 @@ export default function Notifications() {
           </View>
         </>
       }
-    />
+    >
+      <Card className="gap-2">
+        {s.examples.map((example) => (
+          <AppText key={example}>{`• ${example}`}</AppText>
+        ))}
+      </Card>
+    </StepScreen>
   );
 }

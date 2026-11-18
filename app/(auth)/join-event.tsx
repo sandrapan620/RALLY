@@ -5,6 +5,7 @@ import { StepScreen } from '@/components/layout/StepScreen';
 import { Button, TextField } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
 import { useJoinEvent } from '@/lib/queries/onboarding';
+import { onboardingStep } from '@/lib/onboardingSteps';
 import { strings } from '@/lib/strings';
 
 /**
@@ -26,6 +27,7 @@ export default function JoinEvent() {
 
   return (
     <StepScreen
+      step={onboardingStep('joinEvent')}
       title={s.title}
       actions={<Button label={s.join} onPress={submit} disabled={!ready} loading={join.isPending} fullWidth />}
     >
