@@ -1,74 +1,84 @@
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
 
-import { AppText, Button, PressableScale, ScreenBackground, TextField } from '@/components/ui';
+import {
+  AppText,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  PressableScale,
+  ScreenBackground,
+  TextField,
+} from '@/components/ui';
+import { errorMessage } from '@/lib/errors';
+import { useEventMembers, useStartDirect } from '@/lib/queries/chat';
 import { strings } from '@/lib/strings';
-import { PreviewNotice } from '../PreviewNotice';
 
-const chat = strings.preview.chat;
+const s = strings.preview.chat;
 
+/** Pick someone at the same event to DM (AGENTS.md: DMs only within an event). */
 export function NewChat() {
   const router = useRouter();
+  const members = useEventMembers();
+  const startDirect = useStartDirect();
   const [query, setQuery] = useState('');
-  const people = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
-    return chat.groupMembers.filter((person) =>
-      `${person.name} ${person.detail}`.toLocaleLowerCase().includes(normalized),
-    );
-  }, [query]);
 
-  const startConversation = (id: string, name: string) => {
-    router.replace({
-      pathname: '/chat/[conversationId]',
-      params: { conversationId: `dm-${id}`, personId: id, title: name },
+  const matches = useMemo(() => {
+    const q = query.trim().toLocaleLowerCase();
+    return (members.data ?? []).filter((m) => `${m.name} ${m.detail}`.toLocaleLowerCase().includes(q));
+  }, [members.data, query]);
+
+  if (members.isPending) {
+    return (
+      <ScreenBackground>
+        <LoadingState />
+      </ScreenBackground>
+    );
+  }
+  if (members.isError) {
+    return (
+      <ScreenBackground>
+        <ErrorState onRetry={() => members.refetch()} retrying={members.isRefetching} />
+      </ScreenBackground>
+    );
+  }
+
+  const start = (memberId: string) =>
+    startDirect.mutate(memberId, {
+      onSuccess: (conversationId) =>
+        router.replace({ pathname: '/chat/[conversationId]', params: { conversationId } }),
     });
-  };
 
   return (
     <ScreenBackground>
-      <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
-        <ScrollView contentContainerClassName="gap-5 px-5 pb-28 pt-4">
-          <View className="gap-2">
-            <AppText variant="title1" accessibilityRole="header">
-              {chat.searchTitle}
-            </AppText>
-            <AppText tone="ink2">{chat.searchHint}</AppText>
-          </View>
-          <Button
-            label={chat.backToChat}
-            onPress={() => router.back()}
-            variant="ghost"
-            size="md"
-            accessibilityLabel={chat.backToChat}
-          />
-
-          <PreviewNotice />
+      <SafeAreaView className="flex-1" edges={['left', 'right']}>
+        <ScrollView contentContainerClassName="gap-5 px-5 pb-8 pt-4" keyboardShouldPersistTaps="handled">
+          <AppText tone="ink2">{s.searchHint}</AppText>
 
           <TextField
-            label={chat.searchTitle}
-            placeholder={chat.searchPlaceholder}
+            label={s.searchTitle}
+            placeholder={s.searchPlaceholder}
             value={query}
             onChangeText={setQuery}
             autoCapitalize="words"
             autoCorrect={false}
             returnKeyType="search"
+            error={startDirect.isError ? errorMessage(startDirect.error) : undefined}
           />
 
-          <View className="gap-2">
-            {people.length === 0 ? (
-              <View className="rounded-card bg-surface p-4">
-                <AppText variant="headline">{chat.noPeopleTitle}</AppText>
-                <AppText tone="ink2">{chat.noPeopleBody}</AppText>
-              </View>
-            ) : (
-              people.map((person) => (
+          {matches.length === 0 ? (
+            <EmptyState emoji="🔍" title={s.noPeopleTitle} body={s.noPeopleBody} />
+          ) : (
+            <View className="gap-2">
+              {matches.map((person) => (
                 <PressableScale
                   key={person.id}
-                  onPress={() => startConversation(person.id, person.name)}
+                  onPress={() => start(person.id)}
+                  disabled={startDirect.isPending}
                   accessibilityRole="button"
-                  accessibilityLabel={chat.personA11y(person.name)}
+                  accessibilityLabel={s.personA11y(person.name)}
                   className="min-h-[72px] flex-row items-center gap-3 rounded-tile bg-surface p-3"
                 >
                   <View className="h-12 w-12 items-center justify-center rounded-pill bg-accentSoft">
@@ -86,9 +96,9 @@ export function NewChat() {
                     ›
                   </AppText>
                 </PressableScale>
-              ))
-            )}
-          </View>
+              ))}
+            </View>
+          )}
         </ScrollView>
       </SafeAreaView>
     </ScreenBackground>

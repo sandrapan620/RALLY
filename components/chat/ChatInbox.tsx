@@ -1,143 +1,83 @@
 import { useRouter } from 'expo-router';
-import { ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import {
-  AppText,
-  Button,
-  Chip,
-  PressableScale,
-  ScreenBackground,
-} from '@/components/ui';
-import type { PreviewRole } from '@/lib/devRole';
+import { ConversationRow } from '@/components/chat/ConversationRow';
+import { AppText, Button, EmptyState, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
+import type { Conversation } from '@/lib/mock/chat';
+import { useConversations } from '@/lib/queries/chat';
 import { strings } from '@/lib/strings';
-import { PreviewNotice } from '../PreviewNotice';
+import { colors } from '@/lib/theme';
 
-type ChatInboxProps = {
-  role: PreviewRole;
-};
+const s = strings.preview.chat;
 
-const chat = strings.preview.chat;
-
-export function ChatInbox({ role }: ChatInboxProps) {
+/** Chat tab for every role: channels (group + announcements) then direct messages. */
+export function ChatInbox() {
   const router = useRouter();
-  const channels = chat.conversationList.channels;
+  const conversations = useConversations();
 
-  const openConversation = (id: string, title: string) => {
-    router.push({
-      pathname: '/chat/[conversationId]',
-      params: { conversationId: id, title },
-    });
-  };
-
-  const renderConversation = (item: (typeof channels)[number] | (typeof chat.conversationList.direct)[number]) => {
-    const title = chat[item.titleKey];
-    const unread = item.unreadKey ? chat[item.unreadKey] : null;
-
+  if (conversations.isPending) {
     return (
-      <PressableScale
-        key={item.id}
-        onPress={() => openConversation(item.id, title)}
-        accessibilityRole="button"
-        accessibilityLabel={`${chat.openConversation(title)}${unread ? chat.openUnread(item.unreadKey === 'unreadOne' ? 1 : 3) : ''}`}
-        className="min-h-[76px] flex-row items-center gap-3 rounded-tile bg-surface p-3"
-      >
-        <View className="h-12 w-12 items-center justify-center rounded-input bg-surface2">
-          <AppText variant="title2" importantForAccessibility="no">
-            {item.kind === 'channel' ? '#' : item.kind === 'announcements' ? '📣' : title.slice(0, 1)}
-          </AppText>
-        </View>
-        <View className="flex-1 gap-1">
-          <View className="flex-row items-center justify-between gap-2">
-            <AppText variant="bodyStrong" numberOfLines={1} className="flex-1">
-              {title}
-            </AppText>
-            <AppText variant="caption" tone="ink2">
-              {chat[item.timeKey]}
-            </AppText>
-          </View>
-          <AppText variant="label" tone="ink2" numberOfLines={2}>
-            {chat[item.previewKey]}
-          </AppText>
-        </View>
-        {unread ? (
-          <View className="rounded-pill bg-accentSoft px-2.5 py-1">
-            <AppText variant="caption" className="font-body-semibold">
-              {unread}
-            </AppText>
-          </View>
-        ) : null}
-      </PressableScale>
+      <ScreenBackground>
+        <LoadingState />
+      </ScreenBackground>
     );
-  };
+  }
+  if (conversations.isError) {
+    return (
+      <ScreenBackground>
+        <ErrorState onRetry={() => conversations.refetch()} retrying={conversations.isRefetching} />
+      </ScreenBackground>
+    );
+  }
+
+  const list = conversations.data;
+  const channels = list.filter((c) => c.kind !== 'direct');
+  const direct = list.filter((c) => c.kind === 'direct');
+  const open = (c: Conversation) =>
+    router.push({ pathname: '/chat/[conversationId]', params: { conversationId: c.id } });
 
   return (
     <ScreenBackground>
       <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
-        <ScrollView contentContainerClassName="gap-5 px-5 pb-28 pt-4">
+        <ScrollView
+          contentContainerClassName="gap-5 px-5 pb-24 pt-4"
+          refreshControl={
+            <RefreshControl
+              refreshing={conversations.isRefetching}
+              onRefresh={() => void conversations.refetch()}
+              tintColor={colors.primary}
+            />
+          }
+        >
           <View className="flex-row items-center justify-between gap-3">
             <AppText variant="title1" accessibilityRole="header">
-              {strings.screens.chat}
+              {s.title}
             </AppText>
-            <Button
-              label={chat.newMessage}
-              onPress={() => router.push('/chat/new')}
-              size="md"
-            />
+            <Button label={s.newMessage} onPress={() => router.push('/chat/new')} size="md" />
           </View>
 
-          <PreviewNotice />
+          {list.length === 0 ? (
+            <EmptyState emoji="💬" title={s.emptyTitle} body={s.emptyBody} />
+          ) : null}
 
-          <View className="gap-3">
-            <View className="flex-row items-center justify-between">
-              <AppText variant="title2">{chat.channelsTitle}</AppText>
-              <Chip label={strings.roles[role]} tone="neutral" glyph="●" />
+          {channels.length > 0 ? (
+            <View className="gap-3">
+              <AppText variant="title2">{s.channelsTitle}</AppText>
+              {channels.map((c) => (
+                <ConversationRow key={c.id} conversation={c} onPress={() => open(c)} />
+              ))}
             </View>
-            {channels.map(renderConversation)}
-          </View>
+          ) : null}
 
-          <View className="gap-3">
-            <AppText variant="title2">{chat.directMessagesTitle}</AppText>
-            {chat.conversationList.direct.map((item) => {
-              const title = chat[item.titleKey];
-              const unread = item.unreadKey ? chat[item.unreadKey] : null;
-              return (
-                <PressableScale
-                  key={item.id}
-                  onPress={() => openConversation(item.id, title)}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${chat.openConversation(title)}${unread ? chat.openUnread(1) : ''}`}
-                  className="min-h-[76px] flex-row items-center gap-3 rounded-tile bg-surface p-3"
-                >
-                  <View className="h-12 w-12 items-center justify-center rounded-pill bg-accentSoft">
-                    <AppText variant="headline" importantForAccessibility="no">
-                      {title.slice(0, 1)}
-                    </AppText>
-                  </View>
-                  <View className="flex-1 gap-1">
-                    <View className="flex-row items-center justify-between gap-2">
-                      <AppText variant="bodyStrong" numberOfLines={1} className="flex-1">
-                        {title}
-                      </AppText>
-                      <AppText variant="caption" tone="ink2">
-                        {chat[item.timeKey]}
-                      </AppText>
-                    </View>
-                    <AppText variant="label" tone="ink2" numberOfLines={2}>
-                      {chat[item.previewKey]}
-                    </AppText>
-                  </View>
-                  {unread ? (
-                    <View className="rounded-pill bg-accentSoft px-2.5 py-1">
-                      <AppText variant="caption" className="font-body-semibold">
-                        {unread}
-                      </AppText>
-                    </View>
-                  ) : null}
-                </PressableScale>
-              );
-            })}
-          </View>
+          {direct.length > 0 ? (
+            <View className="gap-3">
+              <AppText variant="title2">{s.directMessagesTitle}</AppText>
+              {direct.map((c) => (
+                <ConversationRow key={c.id} conversation={c} onPress={() => open(c)} />
+              ))}
+            </View>
+          ) : null}
         </ScrollView>
       </SafeAreaView>
     </ScreenBackground>

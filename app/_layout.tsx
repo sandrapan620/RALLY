@@ -72,7 +72,7 @@ export default function RootLayout() {
           <Stack.Screen name="task/[id]" options={{ headerShown: true, title: '' }} />
           <Stack.Screen name="incident/new" options={{ presentation: 'modal' }} />
           <Stack.Screen name="incident/[id]" options={{ headerShown: true, title: '' }} />
-          <Stack.Screen name="chat/new" options={{ headerShown: false }} />
+          <Stack.Screen name="chat/new" options={{ headerShown: true, title: strings.preview.chat.searchTitle }} />
           <Stack.Screen name="chat/[conversationId]" options={{ headerShown: true, title: '' }} />
           <Stack.Screen name="check-in" options={{ presentation: 'fullScreenModal' }} />
         </Stack.Protected>

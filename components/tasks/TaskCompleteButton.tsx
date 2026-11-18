@@ -2,7 +2,8 @@ import { View } from 'react-native';
 
 import { AppText, Button } from '@/components/ui';
 import type { Task } from '@/lib/mock/api';
-import { newRequestId, useSetTaskCompleted } from '@/lib/queries/tasks';
+import { useSetTaskCompleted } from '@/lib/queries/tasks';
+import { newRequestId } from '@/lib/requestId';
 import { strings } from '@/lib/strings';
 
 const s = strings.preview.tasks;

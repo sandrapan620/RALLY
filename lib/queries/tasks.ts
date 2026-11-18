@@ -57,8 +57,3 @@ export function useSetTaskCompleted() {
     onSettled: () => client.invalidateQueries({ queryKey: keys.all }),
   });
 }
-
-/** Generates the request_id for a new tick. */
-export function newRequestId(): string {
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-}
