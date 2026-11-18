@@ -1,51 +1,80 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { PreviewNotice } from '@/components/PreviewNotice';
-import { AppText, BottomActionBar, Button, Card, Chip, ErrorState, ScreenBackground } from '@/components/ui';
+import { TaskCompleteButton } from '@/components/tasks/TaskCompleteButton';
+import {
+  AppText,
+  BottomActionBar,
+  Card,
+  Chip,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  ScreenBackground,
+} from '@/components/ui';
+import { formatTime } from '@/lib/format';
+import { useTask } from '@/lib/queries/tasks';
 import { strings } from '@/lib/strings';
 
-export default function Screen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const task = strings.preview.tasks.taskList.find((item) => item.id === id);
-  const [completed, setCompleted] = useState(false);
+const s = strings.preview.tasks;
 
-  if (!task) {
+/** Task details: instructions and the complete button, sharing state with the Tasks tab. */
+export default function TaskDetails() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const task = useTask(id);
+
+  if (task.isPending) {
     return (
       <ScreenBackground>
-        <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
-          <ErrorState
-            title={strings.preview.tasks.unknownTaskTitle}
-            body={strings.preview.tasks.unknownTaskBody}
-          />
-        </SafeAreaView>
+        <LoadingState />
+      </ScreenBackground>
+    );
+  }
+  if (task.isError) {
+    return (
+      <ScreenBackground>
+        <ErrorState onRetry={() => task.refetch()} retrying={task.isRefetching} />
+      </ScreenBackground>
+    );
+  }
+  if (!task.data) {
+    return (
+      <ScreenBackground>
+        <EmptyState emoji="🔍" title={s.notFoundTitle} body={s.notFoundBody} />
       </ScreenBackground>
     );
   }
 
+  const data = task.data;
+
   return (
     <ScreenBackground>
-      <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
-        <ScrollView contentContainerClassName="gap-5 px-5 pb-8 pt-4">
+      <SafeAreaView className="flex-1" edges={['left', 'right']}>
+        <ScrollView contentContainerClassName="gap-5 p-6">
           <View className="gap-2">
             <AppText variant="title1" accessibilityRole="header">
-              {task.title}
+              {data.title}
             </AppText>
-            <View className="flex-row items-center gap-2">
-              <Chip label={task.due} tone="neutral" glyph="◷" />
-              <Chip label={task.priority} tone={task.priorityTone} glyph="•" />
+            <View className="flex-row flex-wrap items-center gap-2">
+              <Chip label={s.due(formatTime(data.dueAt))} tone="neutral" glyph="◷" />
+              {data.completed ? (
+                <Chip label={s.completed} tone="success" glyph="✓" />
+              ) : (
+                <Chip
+                  label={s.priority[data.priority]}
+                  tone={data.priority === 'high' ? 'warn' : 'neutral'}
+                  glyph={data.priority === 'high' ? '!' : '•'}
+                />
+              )}
             </View>
           </View>
 
-          <PreviewNotice />
-
           <Card>
-            <AppText variant="headline">{strings.preview.tasks.instructions}</AppText>
-            <AppText>{task.description}</AppText>
+            <AppText variant="headline">{s.instructions}</AppText>
+            <AppText>{data.description}</AppText>
             <View className="gap-4 pt-2">
-              {task.instructions.map((instruction, index) => (
+              {data.instructions.map((instruction, index) => (
                 <View key={instruction} className="flex-row items-start gap-3">
                   <View className="h-8 w-8 items-center justify-center rounded-pill bg-accentSoft">
                     <AppText variant="label" numeric>
@@ -57,18 +86,9 @@ export default function Screen() {
               ))}
             </View>
           </Card>
-
-          {completed ? (
-            <Chip label={strings.preview.tasks.completed} tone="success" glyph="✓" />
-          ) : null}
         </ScrollView>
         <BottomActionBar>
-          <Button
-            label={completed ? strings.preview.tasks.detailUndo : strings.preview.tasks.detailAction}
-            onPress={() => setCompleted((current) => !current)}
-            variant={completed ? 'secondary' : 'primary'}
-            fullWidth
-          />
+          <TaskCompleteButton task={data} />
         </BottomActionBar>
       </SafeAreaView>
     </ScreenBackground>
