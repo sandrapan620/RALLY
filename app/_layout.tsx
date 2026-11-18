@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { ReportIncidentHeaderButton } from '@/components/ReportIncidentHeaderButton';
 import { usePreviewRole } from '@/lib/devRole';
 import { useRallyFonts } from '@/lib/fonts';
 import { queryClient } from '@/lib/queryClient';
@@ -23,6 +24,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const role = usePreviewRole();
   const signedIn = role !== null;
+  const canReport = role === 'volunteer' || role === 'lead';
   const [fontsLoaded, fontError] = useRallyFonts();
   const ready = fontsLoaded || fontError !== null;
 
@@ -45,6 +47,8 @@ export default function RootLayout() {
           headerTitleStyle: { fontFamily: fonts.bodySemibold, color: colors.ink },
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: colors.bg },
+          // PRD 4.1: volunteers and leads can report from any screen. Tabs get a floating button instead.
+          headerRight: canReport ? () => <ReportIncidentHeaderButton /> : undefined,
         }}
       >
         <Stack.Protected guard={!signedIn}>
