@@ -40,6 +40,8 @@ export type Task = {
   dueAt: string;
   priority: TaskPriority;
   instructions: string[];
+  /** Points awarded on completion, from points_rules. Placeholder until PM-03 sets values. */
+  points: number;
   completed: boolean;
 };
 export type PointsReason = 'shift_completed' | 'on_time' | 'task_completed' | 'replacement_accepted' | 'incident_confirmed';
@@ -89,6 +91,7 @@ const tasks: Task[] = [
       'Set one kit at each check-in place.',
       'Let your lead know when the table is ready.',
     ],
+    points: 10,
     completed: false,
   },
   {
@@ -102,6 +105,7 @@ const tasks: Task[] = [
       'Bring refill supplies from the marked storage area.',
       'Tell your lead if anything is running low.',
     ],
+    points: 10,
     completed: false,
   },
   {
@@ -115,6 +119,7 @@ const tasks: Task[] = [
       'Make sure each sign is visible and upright.',
       'Report missing or damaged signs to your lead.',
     ],
+    points: 10,
     completed: false,
   },
 ];

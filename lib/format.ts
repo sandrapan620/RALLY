@@ -11,6 +11,7 @@ import { strings } from './strings';
 const time = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
 const dayShort = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 const dayLong = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+const fullDate = new Intl.DateTimeFormat(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 const monthYear = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' });
 
 /** Local calendar day as `YYYY-MM-DD`, used as a stable key. */
@@ -55,6 +56,11 @@ export function startOfWeek(date: Date): Date {
   const sinceMonday = (d.getDay() + 6) % 7;
   d.setDate(d.getDate() - sinceMonday);
   return d;
+}
+
+/** "November 18, 2026" */
+export function formatFullDate(date: Date): string {
+  return fullDate.format(date);
 }
 
 /** "November 2026" */
