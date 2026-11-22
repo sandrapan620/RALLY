@@ -66,7 +66,6 @@ export default function RootLayout() {
         </Stack.Protected>
 
         <Stack.Protected guard={signedIn}>
-          <Stack.Screen name="schedule" options={{ headerShown: true, title: strings.schedule.title }} />
           <Stack.Screen name="shift/[id]" options={{ headerShown: true, title: '' }} />
           <Stack.Screen name="cant-make-it/[id]" options={{ presentation: 'modal' }} />
           <Stack.Screen name="task/[id]" options={{ headerShown: true, title: '' }} />

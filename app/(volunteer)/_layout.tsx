@@ -1,18 +1,20 @@
+import { IconChecklist, IconHome, IconMessageCircle, IconStar, IconUser } from '@tabler/icons-react-native';
 import { Tabs } from 'expo-router';
 
 import { withReportShortcut } from '@/components/ReportIncidentShortcut';
+import { tabIcon } from '@/components/TabIcon';
 import { strings } from '@/lib/strings';
 import { tabScreenOptions } from '@/lib/tabBar';
 
-/** Volunteer tabs. Icons and the floating tab bar come with the design-system screens. */
+/** Volunteer tabs, with Tabler icons (components/TabIcon.tsx). */
 export default function VolunteerLayout() {
   return (
     <Tabs screenOptions={tabScreenOptions} screenLayout={withReportShortcut}>
-      <Tabs.Screen name="index" options={{ title: strings.screens.home }} />
-      <Tabs.Screen name="tasks" options={{ title: strings.screens.tasks }} />
-      <Tabs.Screen name="chat" options={{ title: strings.screens.chat }} />
-      <Tabs.Screen name="points" options={{ title: strings.screens.points }} />
-      <Tabs.Screen name="profile" options={{ title: strings.screens.profile }} />
+      <Tabs.Screen name="index" options={{ title: strings.screens.home, tabBarIcon: tabIcon(IconHome) }} />
+      <Tabs.Screen name="tasks" options={{ title: strings.screens.tasks, tabBarIcon: tabIcon(IconChecklist) }} />
+      <Tabs.Screen name="chat" options={{ title: strings.screens.chat, tabBarIcon: tabIcon(IconMessageCircle) }} />
+      <Tabs.Screen name="points" options={{ title: strings.screens.points, tabBarIcon: tabIcon(IconStar) }} />
+      <Tabs.Screen name="profile" options={{ title: strings.screens.profile, tabBarIcon: tabIcon(IconUser) }} />
     </Tabs>
   );
 }

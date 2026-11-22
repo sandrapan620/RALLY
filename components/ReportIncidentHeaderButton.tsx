@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
 
-import { AppText, PressableScale } from '@/components/ui';
+import { ReportIncidentIcon } from '@/components/ReportIncidentIcon';
+import { PressableScale } from '@/components/ui';
 import { strings } from '@/lib/strings';
 
 /**
- * Report button for stack screens with a header (shift, task, schedule).
+ * Report icon for stack screens with a header (shift and task details).
  * Lives in the header so it never covers a screen's BottomActionBar.
  */
 export function ReportIncidentHeaderButton() {
@@ -15,11 +16,9 @@ export function ReportIncidentHeaderButton() {
       onPress={() => router.push('/incident/new')}
       accessibilityRole="button"
       accessibilityLabel={strings.screens.newIncident}
-      className="min-h-touch min-w-touch items-center justify-center px-2"
+      className="min-h-touch min-w-touch items-center justify-center"
     >
-      <AppText variant="bodyStrong" tone="danger">
-        {strings.screens.reportShort}
-      </AppText>
+      <ReportIncidentIcon size="sm" />
     </PressableScale>
   );
 }

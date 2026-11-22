@@ -5,19 +5,15 @@ import { AppText } from './AppText';
 import { Button, type ButtonProps } from './Button';
 
 export type EmptyStateProps = {
-  emoji?: string;
   title?: string;
   body?: string;
   action?: Pick<ButtonProps, 'label' | 'onPress' | 'accessibilityLabel'>;
 };
 
-/** Shared empty state for data screens. Say what will appear here and how to get it. */
-export function EmptyState({ emoji = '🌱', title = strings.ui.emptyTitle, body, action }: EmptyStateProps) {
+/** Shared empty state for data screens: text only, centered. Say what will appear here and how to get it. */
+export function EmptyState({ title = strings.ui.emptyTitle, body, action }: EmptyStateProps) {
   return (
     <View className="flex-1 items-center justify-center gap-3 p-8">
-      <AppText variant="display" importantForAccessibility="no">
-        {emoji}
-      </AppText>
       <AppText variant="title2" className="text-center">
         {title}
       </AppText>

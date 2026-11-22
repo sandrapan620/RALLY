@@ -69,7 +69,7 @@ export function ChatThread() {
     return (
       <ScreenBackground>
         {header}
-        <EmptyState emoji="🔍" title={s.notFoundTitle} />
+        <EmptyState title={s.notFoundTitle} />
       </ScreenBackground>
     );
   }
@@ -158,7 +158,7 @@ function Thread({ conversationId, kind, directMemberId, messages, reportedIds, b
               </AppText>
             ) : null}
 
-            {messages.length === 0 ? <EmptyState emoji="👋" title={s.noMessages} /> : null}
+            {messages.length === 0 ? <EmptyState title={s.noMessages} /> : null}
 
             {messages.map((message, index) => {
               const own = message.authorId === ME_ID;

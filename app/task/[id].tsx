@@ -41,7 +41,7 @@ export default function TaskDetails() {
   if (!task.data) {
     return (
       <ScreenBackground>
-        <EmptyState emoji="🔍" title={s.notFoundTitle} body={s.notFoundBody} />
+        <EmptyState title={s.notFoundTitle} body={s.notFoundBody} />
       </ScreenBackground>
     );
   }

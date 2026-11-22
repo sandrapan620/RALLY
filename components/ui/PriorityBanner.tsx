@@ -22,7 +22,7 @@ export type PriorityBannerProps = {
 export function PriorityBanner({ emoji, title, subtitle, primaryAction, secondaryAction }: PriorityBannerProps) {
   return (
     <View
-      className="mx-4 gap-3 rounded-card bg-inverse p-4"
+      className="gap-3 rounded-card bg-inverse p-4"
       style={{ boxShadow: shadow.float }}
       accessibilityRole="summary"
     >

@@ -7,7 +7,7 @@ type TabScreenOptions = NonNullable<ComponentProps<typeof Tabs>['screenOptions']
 
 /**
  * Shared tab-bar look for the three role layouts, using design tokens.
- * The floating tab bar with icons comes with the real Home screens.
+ * Icons are set per screen with tabIcon() from components/TabIcon.tsx.
  */
 export const tabScreenOptions = {
   headerShown: false,
