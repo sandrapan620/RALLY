@@ -46,7 +46,7 @@ export default function ShiftDetails() {
   }
 
   const data = shift.data;
-  const today = isToday(data.startsAt);
+  const today = isToday(data.startsAt) && !data.dropped;
   const openDrop = () => router.push({ pathname: '/cant-make-it/[id]', params: { id: data.id } });
 
   return (
@@ -54,7 +54,9 @@ export default function ShiftDetails() {
       <SafeAreaView className="flex-1" edges={['left', 'right']}>
         <ScrollView contentContainerClassName="gap-5 p-6">
           <View className="gap-2">
-            {today ? (
+            {data.dropped ? (
+              <Chip tone="warn" glyph="◌" label={s.findingCover} />
+            ) : today ? (
               <Chip tone="next" glyph="●" label={s.today} />
             ) : (
               <Chip tone="neutral" glyph="○" label={s.upcoming} />
@@ -69,6 +71,13 @@ export default function ShiftDetails() {
 
           {today ? <Chip tone="points" glyph="★" label={strings.home.onTimeBonus(data.onTimeBonus)} /> : null}
 
+          {data.dropped ? (
+            <Card tone="muted">
+              <AppText variant="headline">{s.droppedTitle}</AppText>
+              <AppText>{s.droppedBody}</AppText>
+            </Card>
+          ) : null}
+
           <Card className="gap-4 p-5">
             <Row label={s.role} value={data.roleName} />
             <Row label={s.venue} value={data.venueName} />
@@ -76,18 +85,20 @@ export default function ShiftDetails() {
             <Row label={s.lead} value={data.leadName} />
           </Card>
         </ScrollView>
-        <BottomActionBar>
-          {today ? (
-            <>
-              <Button label={strings.home.checkIn} onPress={() => router.push('/check-in')} fullWidth />
-              <View className="items-center">
-                <Button label={s.cantMakeIt} variant="ghost" size="md" onPress={openDrop} />
-              </View>
-            </>
-          ) : (
-            <Button label={s.cantMakeIt} variant="secondary" onPress={openDrop} fullWidth />
-          )}
-        </BottomActionBar>
+        {data.dropped ? null : (
+          <BottomActionBar>
+            {today ? (
+              <>
+                <Button label={strings.home.checkIn} onPress={() => router.push('/check-in')} fullWidth />
+                <View className="items-center">
+                  <Button label={s.cantMakeIt} variant="ghost" size="md" onPress={openDrop} />
+                </View>
+              </>
+            ) : (
+              <Button label={s.cantMakeIt} variant="secondary" onPress={openDrop} fullWidth />
+            )}
+          </BottomActionBar>
+        )}
       </SafeAreaView>
     </ScreenBackground>
   );

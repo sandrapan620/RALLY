@@ -6,7 +6,7 @@ import { StepScreen } from '@/components/layout/StepScreen';
 import { AppText, Button, ChoiceRow } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
 import type { DropReason } from '@/lib/mock/api';
-import { useDropShift } from '@/lib/queries/shifts';
+import { useDropShift } from '@/lib/queries/replacements';
 import { strings } from '@/lib/strings';
 
 const reasons: DropReason[] = ['sick', 'travel', 'family', 'other'];
@@ -37,7 +37,6 @@ export default function CantMakeIt() {
     <StepScreen
       nav="close"
       title={s.title}
-      body={s.body}
       actions={
         <Button
           label={s.send}
