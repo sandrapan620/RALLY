@@ -2,11 +2,11 @@ import { useSyncExternalStore } from 'react';
 
 /**
  * TEMPORARY (DS-03): switches for previewing states in the sample data,
- * e.g. the "no shift today" Home. Removed when FE-04 reads real shifts.
+ * e.g. the "no shift today" Home or a failed incident send. Removed when FE-04 reads real data.
  */
-type Scenario = { noShiftToday: boolean };
+type Scenario = { noShiftToday: boolean; incidentSendFails: boolean };
 
-let current: Scenario = { noShiftToday: false };
+let current: Scenario = { noShiftToday: false, incidentSendFails: false };
 const listeners = new Set<() => void>();
 
 export function getScenario(): Scenario {

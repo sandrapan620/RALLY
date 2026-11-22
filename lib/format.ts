@@ -87,3 +87,45 @@ export function weekDays(monday: Date, shiftDays: Set<string>): DayStripItem[] {
 export function formatMessageTime(iso: string): string {
   return isToday(iso) ? formatTime(iso) : formatDayShort(iso);
 }
+
+/** "Just now", "4 min ago", "2 hr ago", then the short date and time. For incident queues and timelines. */
+export function formatTimeAgo(iso: string, now: Date = new Date()): string {
+  const minutes = Math.floor((now.getTime() - new Date(iso).getTime()) / 60_000);
+  if (minutes < 1) return strings.time.justNow;
+  if (minutes < 60) return strings.time.minutesAgo(minutes);
+  if (minutes < 12 * 60) return strings.time.hoursAgo(Math.floor(minutes / 60));
+  return `${formatDayShort(iso)}, ${formatTime(iso)}`;
+}
+
+/** The next `count` days starting today, for picking a shift or due day. */
+export function nextDays(count: number, marked: Set<string> = new Set()): DayStripItem[] {
+  const today = new Date();
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const key = dayKey(d);
+    return {
+      key,
+      weekday: strings.ui.weekdayLetters[(d.getDay() + 6) % 7],
+      day: String(d.getDate()),
+      a11yDate: dayLong.format(d),
+      hasShift: marked.has(key),
+    };
+  });
+}
+
+/** Minutes since local midnight, e.g. 9:30 → 570. */
+export function minutesOfDay(iso: string): number {
+  const d = new Date(iso);
+  return d.getHours() * 60 + d.getMinutes();
+}
+
+/** ISO time for a `YYYY-MM-DD` day key plus minutes since midnight (local). */
+export function atDayMinutes(key: string, minutes: number): string {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d, Math.floor(minutes / 60), minutes % 60).toISOString();
+}
+
+/** "9:30 AM" for minutes since midnight. */
+export function formatMinutes(minutes: number): string {
+  return time.format(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60));
+}

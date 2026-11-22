@@ -3,19 +3,32 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ConversationRow } from '@/components/chat/ConversationRow';
+import { YourReportsSection } from '@/components/incidents/YourReportsSection';
 import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
 import { AppText, Button, EmptyState, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
+import { usePreviewRole } from '@/lib/devRole';
 import type { Conversation } from '@/lib/mock/chat';
 import { useConversations } from '@/lib/queries/chat';
+import { useMyIncidents } from '@/lib/queries/incidents';
 import { strings } from '@/lib/strings';
 import { colors } from '@/lib/theme';
 
 const s = strings.preview.chat;
 
-/** Chat tab for every role: channels (group + announcements) then direct messages. */
+/**
+ * Chat tab for every role: channels (group + announcements), direct messages,
+ * then (for volunteers and leads) their incident reports as tickets.
+ */
 export function ChatInbox() {
   const router = useRouter();
   const conversations = useConversations();
+  // Managers triage reports in the Incidents tab; they don't file them.
+  const showReports = usePreviewRole() !== 'manager';
+  const reports = useMyIncidents();
+  const refresh = () => {
+    void conversations.refetch();
+    if (showReports) void reports.refetch();
+  };
 
   if (conversations.isPending) {
     return (
@@ -45,8 +58,8 @@ export function ChatInbox() {
           contentContainerClassName={TAB_SCREEN_CONTENT}
           refreshControl={
             <RefreshControl
-              refreshing={conversations.isRefetching}
-              onRefresh={() => void conversations.refetch()}
+              refreshing={conversations.isRefetching || (showReports && reports.isRefetching)}
+              onRefresh={refresh}
               tintColor={colors.primary}
             />
           }
@@ -77,6 +90,8 @@ export function ChatInbox() {
               ))}
             </View>
           ) : null}
+
+          {showReports ? <YourReportsSection /> : null}
         </ScrollView>
       </SafeAreaView>
     </ScreenBackground>
