@@ -38,7 +38,12 @@ export default function Welcome() {
             ))}
           </View>
           {/* TEMPORARY (FE-01): jump straight into a role until real sign-in exists. */}
-          {__DEV__ && showPreview ? <DevRoleSwitcher /> : null}
+          {__DEV__ && showPreview ? (
+            <View className="gap-3">
+              <DevRoleSwitcher />
+              <Button label={strings.demo.open} variant="secondary" onPress={() => router.push('/demo')} fullWidth />
+            </View>
+          ) : null}
         </ScrollView>
         <BottomActionBar>
           <Button label={s.start} onPress={() => router.push('/sign-in')} fullWidth />
