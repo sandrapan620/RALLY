@@ -51,6 +51,9 @@ export default function RootLayout() {
           headerRight: canReport ? () => <ReportIncidentHeaderButton /> : undefined,
         }}
       >
+        {/* TEMPORARY (presentation demo): reachable signed in or out. */}
+        <Stack.Screen name="demo" options={{ headerRight: undefined }} />
+
         <Stack.Protected guard={!signedIn}>
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
@@ -74,6 +77,24 @@ export default function RootLayout() {
           <Stack.Screen name="chat/new" options={{ headerShown: true, title: strings.preview.chat.searchTitle }} />
           <Stack.Screen name="chat/[conversationId]" options={{ headerShown: true, title: '' }} />
           <Stack.Screen name="check-in" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="cover/[id]" />
+        </Stack.Protected>
+
+        {/* Leads (their group) and managers (the venue) find and confirm cover. */}
+        <Stack.Protected guard={role === 'lead' || role === 'manager'}>
+          <Stack.Screen name="replacements/index" options={{ headerShown: true, title: strings.replacement.listTitle }} />
+          <Stack.Screen name="replacements/[id]" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="manage/shift/[id]" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="manage/task/[id]" options={{ presentation: 'modal' }} />
+        </Stack.Protected>
+
+        {/* Manager-only tools, reached from Profile. */}
+        <Stack.Protected guard={role === 'manager'}>
+          <Stack.Screen name="manage/groups/index" options={{ headerShown: true, title: strings.groups.title }} />
+          <Stack.Screen name="manage/groups/[id]" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="manage/groups/new" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="manage/points/index" options={{ headerShown: true, title: strings.pointsAdmin.title }} />
+          <Stack.Screen name="manage/points/[id]" options={{ presentation: 'modal' }} />
         </Stack.Protected>
       </Stack>
     </QueryClientProvider>

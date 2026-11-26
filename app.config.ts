@@ -46,6 +46,27 @@ const config: ExpoConfig = {
         backgroundColor: '#FFF8F3',
       },
     ],
+    // Incident photos only (AGENTS.md). No video, so no microphone.
+    [
+      'expo-image-picker',
+      {
+        photosPermission: 'RALLY uses your photos only when you attach one to an incident report.',
+        cameraPermission: 'RALLY uses your camera only when you take a photo for an incident report.',
+        microphonePermission: false,
+      },
+    ],
+    // Location is read once, when an incident is sent. Never in the background.
+    [
+      'expo-location',
+      {
+        locationWhenInUsePermission: 'RALLY attaches your location to an incident report when you send it.',
+        locationAlwaysAndWhenInUsePermission: false,
+        locationAlwaysPermission: false,
+        motionUsagePermission: false,
+        isAndroidBackgroundLocationEnabled: false,
+        isAndroidForegroundServiceEnabled: false,
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,

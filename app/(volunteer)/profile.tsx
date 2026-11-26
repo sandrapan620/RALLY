@@ -1,13 +1,5 @@
-import { DevScenarioSwitch } from '@/components/DevScenarioSwitch';
-import { Placeholder } from '@/components/Placeholder';
-import { SignOutPreview } from '@/components/SignOutPreview';
-import { strings } from '@/lib/strings';
+import { ProfileScreen } from '@/components/profile/ProfileScreen';
 
 export default function Screen() {
-  return (
-    <Placeholder title={strings.screens.profile} route="/(volunteer)/profile">
-      <SignOutPreview />
-      {__DEV__ ? <DevScenarioSwitch /> : null}
-    </Placeholder>
-  );
+  return <ProfileScreen />;
 }

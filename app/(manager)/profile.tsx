@@ -1,11 +1,5 @@
-import { Placeholder } from '@/components/Placeholder';
-import { SignOutPreview } from '@/components/SignOutPreview';
-import { strings } from '@/lib/strings';
+import { ProfileScreen } from '@/components/profile/ProfileScreen';
 
 export default function Screen() {
-  return (
-    <Placeholder title={strings.screens.profile} route="/(manager)/profile">
-      <SignOutPreview />
-    </Placeholder>
-  );
+  return <ProfileScreen />;
 }

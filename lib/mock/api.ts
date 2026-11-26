@@ -24,6 +24,8 @@ export type Shift = {
   leadName: string;
   /** Points for checking in on time. Placeholder until PM-03 sets point values. */
   onTimeBonus: number;
+  /** The volunteer tapped "Can't make it" and the lead is finding cover (assignment status `dropped`). */
+  dropped: boolean;
 };
 
 export type Me = { firstName: string };
@@ -40,9 +42,17 @@ export type Task = {
   dueAt: string;
   priority: TaskPriority;
   instructions: string[];
+  /** Points awarded on completion, from points_rules. Placeholder until PM-03 sets values. */
+  points: number;
   completed: boolean;
 };
-export type PointsReason = 'shift_completed' | 'on_time' | 'task_completed' | 'replacement_accepted' | 'incident_confirmed';
+export type PointsReason =
+  | 'shift_completed'
+  | 'on_time'
+  | 'task_completed'
+  | 'replacement_accepted'
+  | 'incident_confirmed'
+  | 'manual_adjustment';
 export type PointsEntry = { id: string; reason: PointsReason; detail: string; points: number; at: string };
 export type CheckIn = { shiftId: string; checkedInAt: string; checkedOutAt: string | null };
 
@@ -59,7 +69,7 @@ function sampleShifts(): Shift[] {
     d.setHours(hour, 0, 0, 0);
     return d.toISOString();
   };
-  const base = { venueName: group.venueName, groupName: group.name, leadName: group.leadName, onTimeBonus: 10 };
+  const base = { venueName: group.venueName, groupName: group.name, leadName: group.leadName, onTimeBonus: 10, dropped: false };
   const shifts: Shift[] = [
     { id: 's1', startsAt: at(0, 9), endsAt: at(0, 13), roleName: 'Gate greeter', ...base },
     { id: 's2', startsAt: at(1, 14), endsAt: at(1, 18), roleName: 'Wayfinding', ...base },
@@ -67,6 +77,29 @@ function sampleShifts(): Shift[] {
   ];
   return getScenario().noShiftToday ? shifts.filter((s) => s.id !== 's1') : shifts;
 }
+
+/** Shift ids Maya dropped (finding cover) and ones a replacement took over (assignment `replaced`). */
+const droppedShiftIds = new Set<string>();
+const replacedShiftIds = new Set<string>();
+/** Shifts added to Maya's schedule: covers a lead confirmed, or new shifts a lead/manager assigned her. */
+const assignedShifts: Shift[] = [];
+
+/** Maya's current assignments. Sync so the replacement sample can check overlaps. */
+export function currentShifts(): Shift[] {
+  return [...sampleShifts(), ...assignedShifts]
+    .filter((s) => !replacedShiftIds.has(s.id))
+    .map((s) => ({ ...s, dropped: droppedShiftIds.has(s.id) }));
+}
+
+/** Used by lib/mock/replacements.ts, standing in for what the confirm transaction does. */
+export const shiftChanges = {
+  markDropped: (shiftId: string) => droppedShiftIds.add(shiftId),
+  markReplaced: (shiftId: string) => {
+    droppedShiftIds.delete(shiftId);
+    replacedShiftIds.add(shiftId);
+  },
+  addAssigned: (shift: Omit<Shift, 'dropped'>) => assignedShifts.push({ ...shift, dropped: false }),
+};
 
 /** ISO time today (or `dayOffset` days away) at `hour`:`minute`, so the sample always lines up with "now". */
 function todayAt(hour: number, minute = 0, dayOffset = 0): string {
@@ -89,6 +122,7 @@ const tasks: Task[] = [
       'Set one kit at each check-in place.',
       'Let your lead know when the table is ready.',
     ],
+    points: 10,
     completed: false,
   },
   {
@@ -102,6 +136,7 @@ const tasks: Task[] = [
       'Bring refill supplies from the marked storage area.',
       'Tell your lead if anything is running low.',
     ],
+    points: 10,
     completed: false,
   },
   {
@@ -115,11 +150,12 @@ const tasks: Task[] = [
       'Make sure each sign is visible and upright.',
       'Report missing or damaged signs to your lead.',
     ],
+    points: 10,
     completed: false,
   },
 ];
 
-/** Adds up to the 120 balance that getPoints returns. Values are placeholders until PM-03. */
+/** Balance = sum of this list, like point_ledger. Values are placeholders until PM-03. */
 const pointsHistory: PointsEntry[] = [
   { id: 'p1', reason: 'shift_completed', detail: 'Gate greeter · Rose Bowl', points: 50, at: todayAt(13, 0, -2) },
   { id: 'p2', reason: 'on_time', detail: 'Gate greeter · Rose Bowl', points: 10, at: todayAt(9, 0, -2) },
@@ -132,6 +168,27 @@ const pointsHistory: PointsEntry[] = [
 /** The venue's printed 6-digit short_code for the sample. */
 const VENUE_SHORT_CODE = '246810';
 const checkIns = new Map<string, CheckIn>();
+
+/** For the manager-side samples: Maya's real check-in, tasks and balance. */
+export const volunteerSnapshot = {
+  checkIn: (shiftId: string): CheckIn | null => checkIns.get(shiftId) ?? null,
+  tasks: (): Task[] => tasks.map((t) => ({ ...t, instructions: [...t.instructions] })),
+  balance: (): number => pointsHistory.reduce((sum, e) => sum + e.points, 0),
+};
+
+/** Lead/manager task edits that reach Maya's My Tasks (lib/mock/manage.ts). */
+export const taskChanges = {
+  add: (task: Task) => tasks.push({ ...task }),
+  update: (id: string, fields: Partial<Omit<Task, 'id'>>) => {
+    const task = tasks.find((t) => t.id === id);
+    if (task) Object.assign(task, fields);
+  },
+};
+
+/** Append-only, like point_ledger: the database trigger adds a row, never edits one. */
+export function awardPoints(entry: Omit<PointsEntry, 'id'>): void {
+  pointsHistory.push({ ...entry, id: `p${pointsHistory.length + 1}` });
+}
 /** Last request_id per task, so a retried tick is ignored like the server will. */
 const taskRequests = new Map<string, string>();
 
@@ -165,7 +222,7 @@ export const mockApi = {
   },
   async getPoints(): Promise<Points> {
     await wait();
-    return { balance: 120, onTimeStreak: 3 };
+    return { balance: pointsHistory.reduce((sum, e) => sum + e.points, 0), onTimeStreak: 3 };
   },
   async getAlert(): Promise<Alert | null> {
     await wait();
@@ -173,14 +230,11 @@ export const mockApi = {
   },
   async getMyShifts(): Promise<Shift[]> {
     await wait();
-    return sampleShifts();
+    return currentShifts();
   },
   async getShift(id: string): Promise<Shift | null> {
     await wait();
-    return sampleShifts().find((s) => s.id === id) ?? null;
-  },
-  async dropShift(_shiftId: string, _reason: DropReason): Promise<void> {
-    await wait();
+    return currentShifts().find((s) => s.id === id) ?? null;
   },
   async getMyTasks(): Promise<Task[]> {
     await wait();

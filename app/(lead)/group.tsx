@@ -1,6 +1,103 @@
-import { Placeholder } from '@/components/Placeholder';
-import { strings } from '@/lib/strings';
+import { router } from 'expo-router';
+import { RefreshControl, ScrollView, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function Screen() {
-  return <Placeholder title={strings.screens.group} route="/(lead)/group" />;
+import { AttendanceRow } from '@/components/dashboard/AttendanceRow';
+import { GroupProgressRow } from '@/components/dashboard/GroupProgressRow';
+import { SectionHeader } from '@/components/dashboard/SectionHeader';
+import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
+import { ShiftManageList } from '@/components/manage/ShiftManageList';
+import { ReplacementRow } from '@/components/replacements/ReplacementRow';
+import { AppText, Button, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
+import { useAttendance, useGroupProgress } from '@/lib/queries/dashboard';
+import { useProfile } from '@/lib/queries/manage';
+import { useReplacementRequests } from '@/lib/queries/replacements';
+import { strings } from '@/lib/strings';
+import { colors } from '@/lib/theme';
+
+const d = strings.dashboard;
+
+/** Lead Group tab (PRD 4.1): the group's attendance, task progress, shift cover and shifts. */
+export default function LeadGroup() {
+  const profile = useProfile();
+  const attendance = useAttendance();
+  const progress = useGroupProgress();
+  const cover = useReplacementRequests();
+  const queries = [profile, attendance, progress, cover];
+  const refetchAll = () => queries.forEach((q) => void q.refetch());
+  const refreshing = queries.some((q) => q.isRefetching);
+
+  if (queries.some((q) => q.isPending)) {
+    return (
+      <ScreenBackground>
+        <LoadingState />
+      </ScreenBackground>
+    );
+  }
+  if (queries.some((q) => q.isError)) {
+    return (
+      <ScreenBackground>
+        <ErrorState onRetry={refetchAll} retrying={refreshing} />
+      </ScreenBackground>
+    );
+  }
+
+  const groupName = profile.data?.groupName ?? '';
+  const rows = (attendance.data ?? []).filter((r) => r.groupName === groupName && r.status !== 'later');
+  const groupProgress = (progress.data ?? []).find((g) => g.groupName === groupName);
+  const openCover = (cover.data ?? []).filter((r) => r.status !== 'confirmed');
+
+  return (
+    <ScreenBackground>
+      <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
+        <ScrollView
+          contentContainerClassName={TAB_SCREEN_CONTENT}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refetchAll} tintColor={colors.primary} />}
+        >
+          <ScreenHeader title={groupName} />
+
+          <View className="gap-2">
+            <SectionHeader title={d.attendance.title} />
+            {rows.length === 0 ? (
+              <AppText tone="ink2">{d.attendance.allGood}</AppText>
+            ) : (
+              rows.map((row) => <AttendanceRow key={row.id} row={row} />)
+            )}
+          </View>
+
+          {groupProgress ? (
+            <View className="gap-2">
+              <SectionHeader title={d.progress.title} />
+              <GroupProgressRow group={groupProgress} />
+            </View>
+          ) : null}
+
+          <View className="gap-2">
+            <SectionHeader title={d.cover.title} count={openCover.length} onSeeAll={() => router.push('/replacements')} />
+            {openCover.length === 0 ? (
+              <AppText tone="ink2">{d.cover.none}</AppText>
+            ) : (
+              openCover.map((request) => <ReplacementRow key={request.id} request={request} />)
+            )}
+          </View>
+
+          <View className="gap-2">
+            <View className="flex-row items-center justify-between gap-3">
+              <View className="flex-1">
+                <SectionHeader title={strings.manage.shifts} />
+              </View>
+              <Button
+                label={strings.manage.new}
+                size="md"
+                variant="secondary"
+                onPress={() => router.push({ pathname: '/manage/shift/[id]', params: { id: 'new' } })}
+                accessibilityLabel={strings.manage.newShiftA11y}
+              />
+            </View>
+            <ShiftManageList />
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </ScreenBackground>
+  );
 }

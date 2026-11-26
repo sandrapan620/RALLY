@@ -1,6 +1,5 @@
-import { Placeholder } from '@/components/Placeholder';
-import { strings } from '@/lib/strings';
+import { HomeScreen } from '@/components/home/HomeScreen';
 
 export default function Screen() {
-  return <Placeholder title={strings.screens.home} route="/(lead)" />;
+  return <HomeScreen />;
 }

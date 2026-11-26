@@ -123,6 +123,11 @@ function toConversation(id: string): Conversation | null {
   };
 }
 
+/** Creating a group creates its channel (AGENTS.md). Called by lib/mock/manage.ts. */
+export function addGroupChannel(id: string, title: string): void {
+  if (!conversations.has(id)) conversations.set(id, { id, kind: 'group_channel', title, memberId: null, unread: 0 });
+}
+
 export const chatApi = {
   async getConversations(): Promise<Conversation[]> {
     await wait();

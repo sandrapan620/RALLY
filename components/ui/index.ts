@@ -15,6 +15,7 @@ export * from './NotificationRow';
 export * from './PressableScale';
 export * from './PriorityBanner';
 export * from './ScreenBackground';
+export * from './SegmentedControl';
 export * from './SeverityChip';
 export * from './TextField';
 export * from './useReducedMotion';

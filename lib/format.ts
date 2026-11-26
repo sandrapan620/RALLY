@@ -11,6 +11,7 @@ import { strings } from './strings';
 const time = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
 const dayShort = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 const dayLong = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+const fullDate = new Intl.DateTimeFormat(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 const monthYear = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' });
 
 /** Local calendar day as `YYYY-MM-DD`, used as a stable key. */
@@ -57,6 +58,11 @@ export function startOfWeek(date: Date): Date {
   return d;
 }
 
+/** "November 18, 2026" */
+export function formatFullDate(date: Date): string {
+  return fullDate.format(date);
+}
+
 /** "November 2026" */
 export function formatMonthYear(date: Date): string {
   return monthYear.format(date);
@@ -80,4 +86,46 @@ export function weekDays(monday: Date, shiftDays: Set<string>): DayStripItem[] {
 /** Inbox / message timestamp: the time today, otherwise the short date. */
 export function formatMessageTime(iso: string): string {
   return isToday(iso) ? formatTime(iso) : formatDayShort(iso);
+}
+
+/** "Just now", "4 min ago", "2 hr ago", then the short date and time. For incident queues and timelines. */
+export function formatTimeAgo(iso: string, now: Date = new Date()): string {
+  const minutes = Math.floor((now.getTime() - new Date(iso).getTime()) / 60_000);
+  if (minutes < 1) return strings.time.justNow;
+  if (minutes < 60) return strings.time.minutesAgo(minutes);
+  if (minutes < 12 * 60) return strings.time.hoursAgo(Math.floor(minutes / 60));
+  return `${formatDayShort(iso)}, ${formatTime(iso)}`;
+}
+
+/** The next `count` days starting today, for picking a shift or due day. */
+export function nextDays(count: number, marked: Set<string> = new Set()): DayStripItem[] {
+  const today = new Date();
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const key = dayKey(d);
+    return {
+      key,
+      weekday: strings.ui.weekdayLetters[(d.getDay() + 6) % 7],
+      day: String(d.getDate()),
+      a11yDate: dayLong.format(d),
+      hasShift: marked.has(key),
+    };
+  });
+}
+
+/** Minutes since local midnight, e.g. 9:30 → 570. */
+export function minutesOfDay(iso: string): number {
+  const d = new Date(iso);
+  return d.getHours() * 60 + d.getMinutes();
+}
+
+/** ISO time for a `YYYY-MM-DD` day key plus minutes since midnight (local). */
+export function atDayMinutes(key: string, minutes: number): string {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d, Math.floor(minutes / 60), minutes % 60).toISOString();
+}
+
+/** "9:30 AM" for minutes since midnight. */
+export function formatMinutes(minutes: number): string {
+  return time.format(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60));
 }

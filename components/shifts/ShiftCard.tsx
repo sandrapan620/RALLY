@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import { AppText, Button, PressableScale } from '@/components/ui';
+import { AppText, Button, Chip, PressableScale } from '@/components/ui';
 import { formatDayShort, formatTimeRange, isToday } from '@/lib/format';
 import type { Shift } from '@/lib/mock/api';
 import { strings } from '@/lib/strings';
@@ -35,7 +35,9 @@ export function ShiftCard({ shift }: ShiftCardProps) {
         <AppText variant="bodyStrong">{shift.roleName}</AppText>
         <AppText tone="ink2">{shift.venueName}</AppText>
       </PressableScale>
-      {today ? (
+      {shift.dropped ? (
+        <Chip tone="warn" glyph="◌" label={strings.shift.findingCover} />
+      ) : today ? (
         <View className="flex-row justify-end">
           <Button label={strings.home.checkIn} size="md" onPress={() => router.push('/check-in')} />
         </View>
