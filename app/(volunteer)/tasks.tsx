@@ -1,28 +1,35 @@
-import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { TaskCompleteButton } from '@/components/tasks/TaskCompleteButton';
+import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
+import { TaskRow } from '@/components/tasks/TaskRow';
 import {
-  AppText,
-  Card,
-  Chip,
   EmptyState,
   ErrorState,
   LoadingState,
-  PressableScale,
   ScreenBackground,
+  SegmentedControl,
+  type SegmentedOption,
 } from '@/components/ui';
-import { formatTime } from '@/lib/format';
+import { formatFullDate } from '@/lib/format';
 import { useMyTasks } from '@/lib/queries/tasks';
 import { strings } from '@/lib/strings';
 import { colors } from '@/lib/theme';
 
 const s = strings.preview.tasks;
 
+type Filter = 'all' | 'todo' | 'done';
+const filters: SegmentedOption<Filter>[] = [
+  { value: 'all', label: s.filters.all },
+  { value: 'todo', label: s.filters.todo },
+  { value: 'done', label: s.filters.done },
+];
+
+/** My tasks: today's date, All / To do / Done, then one row per task. */
 export default function TasksScreen() {
-  const router = useRouter();
   const tasks = useMyTasks();
+  const [filter, setFilter] = useState<Filter>('all');
 
   if (tasks.isPending) {
     return (
@@ -39,74 +46,30 @@ export default function TasksScreen() {
     );
   }
 
-  const list = tasks.data;
-  const completedCount = list.filter((t) => t.completed).length;
+  const shown = tasks.data.filter((t) => (filter === 'all' ? true : filter === 'done' ? t.completed : !t.completed));
+  const empty = tasks.data.length === 0 ? s.empty.all : s.empty[filter];
 
   return (
     <ScreenBackground>
       <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
         <ScrollView
-          contentContainerClassName="gap-5 px-5 pb-24 pt-4"
+          contentContainerClassName={TAB_SCREEN_CONTENT}
           refreshControl={
             <RefreshControl refreshing={tasks.isRefetching} onRefresh={() => void tasks.refetch()} tintColor={colors.primary} />
           }
         >
-          <View className="gap-2">
-            <AppText variant="title1" accessibilityRole="header">
-              {s.title}
-            </AppText>
-            <AppText tone="ink2">{s.subtitle}</AppText>
-          </View>
+          <ScreenHeader title={s.title} subtitle={formatFullDate(new Date())} />
 
-          {list.length === 0 ? (
-            <EmptyState title={s.emptyTitle} body={s.emptyBody} />
+          <SegmentedControl options={filters} value={filter} onChange={setFilter} />
+
+          {shown.length === 0 ? (
+            <EmptyState title={empty.title} body={empty.body} />
           ) : (
-            <>
-              <Card tone="highlight">
-                <AppText variant="headline">{s.progressTitle}</AppText>
-                <AppText variant="title2" numeric>
-                  {s.taskCount(completedCount, list.length)}
-                </AppText>
-                <View className="h-2 overflow-hidden rounded-pill bg-surface">
-                  <View
-                    className="h-full rounded-pill bg-primary"
-                    style={{ width: `${(completedCount / list.length) * 100}%` }}
-                  />
-                </View>
-              </Card>
-
-              <View className="gap-3">
-                {list.map((task) => (
-                  <Card key={task.id}>
-                    <View className="flex-row items-start justify-between gap-3">
-                      <View className="flex-1 gap-1">
-                        <AppText variant="headline">{task.title}</AppText>
-                        <AppText variant="label" tone="ink2">
-                          {s.due(formatTime(task.dueAt))}
-                        </AppText>
-                      </View>
-                      <Chip
-                        label={task.completed ? s.completed : s.priority[task.priority]}
-                        tone={task.completed ? 'success' : task.priority === 'high' ? 'warn' : 'neutral'}
-                        glyph={task.completed ? '✓' : task.priority === 'high' ? '!' : '•'}
-                      />
-                    </View>
-                    <AppText tone="ink2">{task.description}</AppText>
-                    <PressableScale
-                      accessibilityRole="button"
-                      accessibilityLabel={s.openTask(task.title)}
-                      onPress={() => router.push({ pathname: '/task/[id]', params: { id: task.id } })}
-                      className="min-h-touch justify-center"
-                    >
-                      <AppText variant="label" className="underline">
-                        {s.instructions}
-                      </AppText>
-                    </PressableScale>
-                    <TaskCompleteButton task={task} size="md" />
-                  </Card>
-                ))}
-              </View>
-            </>
+            <View className="gap-3">
+              {shown.map((task) => (
+                <TaskRow key={task.id} task={task} />
+              ))}
+            </View>
           )}
         </ScrollView>
       </SafeAreaView>
