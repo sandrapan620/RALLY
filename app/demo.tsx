@@ -7,6 +7,7 @@ import { DemoPageRow } from '@/components/demo/DemoPageRow';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { ScreenBackground } from '@/components/ui';
 import { setPreviewRole, usePreviewRole, type PreviewRole } from '@/lib/devRole';
+import { useResetRebalance } from '@/lib/queries/reallocation';
 import { strings } from '@/lib/strings';
 
 /** `null` role = signed out, so the onboarding screens are reachable. */
@@ -34,6 +35,10 @@ const pages: DemoPage[] = [
   { key: 'managerShifts', role: 'manager', href: '/shifts' },
   { key: 'groups', role: 'manager', href: '/manage/groups' },
   { key: 'pointsAdmin', role: 'manager', href: '/manage/points' },
+  { key: 'rebalance', role: 'manager', href: '/rebalance' },
+  { key: 'rebalanceApprove', role: 'lead', href: '/rebalance/approve' },
+  { key: 'teamAward', role: 'manager', href: '/rebalance/award/b' },
+  { key: 'teamSplit', role: 'lead', href: '/rebalance/split' },
   { key: 'leadGroup', role: 'lead', href: '/group' },
   { key: 'leadTasks', role: 'lead', href: '/tasks' },
   { key: 'profile', role: 'volunteer', href: '/profile' },
@@ -48,6 +53,7 @@ const pages: DemoPage[] = [
 export default function Demo() {
   const role = usePreviewRole();
   const pending = useRef<DemoPage | null>(null);
+  const reset = useResetRebalance();
 
   useEffect(() => {
     const page = pending.current;
@@ -80,6 +86,12 @@ export default function Demo() {
               onPress={() => open(page)}
             />
           ))}
+          <DemoPageRow
+            number={pages.length + 1}
+            title={strings.demo.reset.title}
+            body={strings.demo.reset.body}
+            onPress={() => reset.mutate()}
+          />
         </ScrollView>
       </SafeAreaView>
     </ScreenBackground>

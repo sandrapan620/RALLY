@@ -8,12 +8,15 @@ import { GroupProgressRow } from '@/components/dashboard/GroupProgressRow';
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { StatTile } from '@/components/dashboard/StatTile';
 import { IncidentRow } from '@/components/incidents/IncidentRow';
+import { RebalanceCard } from '@/components/rebalance/RebalanceCard';
+import { TeamPerformanceRow } from '@/components/rebalance/TeamPerformanceRow';
 import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
 import { ReplacementRow } from '@/components/replacements/ReplacementRow';
 import { AppText, Button, ErrorState, LoadingState, PriorityBanner, ScreenBackground } from '@/components/ui';
 import { formatDayLong, formatTimeAgo } from '@/lib/format';
 import { useAttendance, useGroupProgress } from '@/lib/queries/dashboard';
 import { effectiveSeverity, needsAcknowledgement, useIncidentQueue } from '@/lib/queries/incidents';
+import { useRebalancePlan, useTeamPerformance } from '@/lib/queries/reallocation';
 import { useReplacementRequests } from '@/lib/queries/replacements';
 import { strings } from '@/lib/strings';
 import { colors } from '@/lib/theme';
@@ -32,9 +35,11 @@ export default function ManagerDashboard() {
   const progress = useGroupProgress();
   const incidents = useIncidentQueue();
   const cover = useReplacementRequests();
+  const rebalancePlan = useRebalancePlan();
+  const teams = useTeamPerformance();
   const [showAllAttention, setShowAllAttention] = useState(false);
 
-  const queries = [attendance, progress, incidents, cover];
+  const queries = [attendance, progress, incidents, cover, rebalancePlan, teams];
   const refetchAll = () => queries.forEach((q) => void q.refetch());
   const refreshing = queries.some((q) => q.isRefetching);
 
@@ -89,6 +94,9 @@ export default function ManagerDashboard() {
             />
           ) : null}
 
+          {/* Pitch demo: 60 of 100 checked in → adaptive rebalance. */}
+          {rebalancePlan.data ? <RebalanceCard plan={rebalancePlan.data} /> : null}
+
           {/* Attendance (M5) */}
           <View className="gap-3">
             <SectionHeader title={s.attendance.title} />
@@ -128,6 +136,14 @@ export default function ManagerDashboard() {
                 ) : null}
               </View>
             )}
+          </View>
+
+          {/* Pitch demo: teams only, never individual rankings. */}
+          <View className="gap-3">
+            <SectionHeader title={strings.rebalance.performance.title} />
+            {(teams.data ?? []).map((team) => (
+              <TeamPerformanceRow key={team.teamId} team={team} />
+            ))}
           </View>
 
           {/* Incidents (M8) */}

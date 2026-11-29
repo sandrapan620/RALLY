@@ -88,6 +88,16 @@ export default function RootLayout() {
           <Stack.Screen name="manage/task/[id]" options={{ presentation: 'modal' }} />
         </Stack.Protected>
 
+        {/* Pitch demo: adaptive rebalance. Leads approve and split; managers run it and award. */}
+        <Stack.Protected guard={role === 'lead'}>
+          <Stack.Screen name="rebalance/approve" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="rebalance/split" options={{ presentation: 'modal' }} />
+        </Stack.Protected>
+        <Stack.Protected guard={role === 'manager'}>
+          <Stack.Screen name="rebalance/index" options={{ headerShown: true, title: strings.rebalance.title }} />
+          <Stack.Screen name="rebalance/award/[teamId]" options={{ presentation: 'modal' }} />
+        </Stack.Protected>
+
         {/* Manager-only tools, reached from Profile. */}
         <Stack.Protected guard={role === 'manager'}>
           <Stack.Screen name="manage/groups/index" options={{ headerShown: true, title: strings.groups.title }} />
