@@ -132,7 +132,35 @@ function groupTasks(): { groupId: string; groupName: string; leadName: string; t
   ];
 }
 
+export type EventType = 'soccerGroup' | 'soccerKnockout' | 'soccerQuarter' | 'soccerSemi' | 'soccerFinal';
+export type EventDay = { date: string; type: EventType };
+
+/** Match days at the venue over about six weeks, relative to today. */
+const eventDayOffsets: [number, EventType][] = [
+  [-17, 'soccerGroup'],
+  [-14, 'soccerGroup'],
+  [-10, 'soccerGroup'],
+  [-7, 'soccerGroup'],
+  [-3, 'soccerGroup'],
+  [0, 'soccerGroup'],
+  [3, 'soccerKnockout'],
+  [7, 'soccerKnockout'],
+  [10, 'soccerQuarter'],
+  [14, 'soccerQuarter'],
+  [21, 'soccerSemi'],
+  [28, 'soccerFinal'],
+];
 export const dashboardApi = {
+  async getEventDays(): Promise<EventDay[]> {
+    await wait();
+    const today = new Date();
+    return eventDayOffsets.map(([offset, type]) => {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return { date: key, type };
+    });
+  },
+
   async getAttendance(): Promise<AttendanceRow[]> {
     await wait();
     const now = Date.now();

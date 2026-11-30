@@ -25,7 +25,7 @@ export function StatTile({ label, value, detail, glyph, tone }: StatTileProps) {
     <View
       className={`flex-1 gap-1 rounded-tile p-3 ${tones[tone]}`}
       accessible
-      accessibilityLabel={strings.dashboard.attendance.tileA11y(label, value)}
+      accessibilityLabel={strings.dashboard.tileA11y(label, value)}
     >
       <AppText variant="label" numberOfLines={1}>
         {glyph} {label}

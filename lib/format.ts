@@ -83,6 +83,30 @@ export function weekDays(monday: Date, shiftDays: Set<string>): DayStripItem[] {
   });
 }
 
+/**
+ * The month containing `date` as Monday-first weeks for a month grid.
+ * Days outside the month are null so the grid keeps its columns.
+ */
+export function monthWeeks(date: Date, markedDays: Set<string>): (DayStripItem | null)[][] {
+  const first = new Date(date.getFullYear(), date.getMonth(), 1);
+  const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  const cells: (DayStripItem | null)[] = Array.from({ length: lead }, () => null);
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(date.getFullYear(), date.getMonth(), day);
+    const key = dayKey(d);
+    cells.push({
+      key,
+      weekday: strings.ui.weekdayLetters[(d.getDay() + 6) % 7],
+      day: String(day),
+      a11yDate: dayLong.format(d),
+      hasShift: markedDays.has(key),
+    });
+  }
+  while (cells.length % 7 !== 0) cells.push(null);
+  return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
+}
+
 /** Inbox / message timestamp: the time today, otherwise the short date. */
 export function formatMessageTime(iso: string): string {
   return isToday(iso) ? formatTime(iso) : formatDayShort(iso);

@@ -58,6 +58,11 @@ export type RebalanceResult = {
   foresightHours: number;
   /** Share of the static → foresight gap that the rebalance closes (0–1). */
   gapClosed: number;
+  criticalPosts: number;
+  /** Critical posts staffed if nobody moves. */
+  criticalFilledBefore: number;
+  /** Critical posts staffed after the moves. */
+  criticalFilledAfter: number;
   moves: Move[];
   deferred: { stationId: string; posts: number }[];
 };
@@ -166,6 +171,9 @@ export function rebalance(stations: Station[], volunteers: Volunteer[]): Rebalan
     adaptiveHours,
     foresightHours,
     gapClosed: gap > 0 ? (staticHours - adaptiveHours) / gap : 1,
+    criticalPosts,
+    criticalFilledBefore: criticalPosts - staticGap,
+    criticalFilledAfter: criticalPosts - unfilled,
     moves,
     deferred: [...deferred].map(([stationId, posts]) => ({ stationId, posts })),
   };

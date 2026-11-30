@@ -97,6 +97,9 @@ export const reallocationApi = {
       adaptiveHours: result.adaptiveHours,
       foresightHours: result.foresightHours,
       gapClosed: result.gapClosed,
+      criticalPosts: result.criticalPosts,
+      criticalFilledBefore: result.criticalFilledBefore,
+      criticalFilledAfter: result.criticalFilledAfter,
       status,
       moves: plannedMoves(),
       deferred: result.deferred.map((d) => ({
