@@ -54,6 +54,9 @@ export function useSetTaskCompleted() {
       client.setQueryData(keys.mine, snapshot?.list);
       client.setQueryData(keys.detail(id), snapshot?.detail);
     },
+    // The mock ledger is written only after completion succeeds; keep the star
+    // balance and the history synchronized with that verified award.
+    onSuccess: () => client.invalidateQueries({ queryKey: ['points'] }),
     onSettled: () => client.invalidateQueries({ queryKey: keys.all }),
   });
 }

@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
 import { TaskRow } from '@/components/tasks/TaskRow';
+import { TaskAwardFeedback } from '@/components/tasks/TaskAwardFeedback';
 import {
   EmptyState,
   ErrorState,
@@ -72,6 +73,7 @@ export default function TasksScreen() {
             </View>
           )}
         </ScrollView>
+        <TaskAwardFeedback />
       </SafeAreaView>
     </ScreenBackground>
   );
