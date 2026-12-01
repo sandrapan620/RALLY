@@ -11,7 +11,7 @@ const config: ExpoConfig = {
   owner: 'eng-170-rally',
   version: '1.0.0',
   scheme: 'rally',
-  platforms: ['ios', 'android'],
+  platforms: ['ios', 'android', 'web'],
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',

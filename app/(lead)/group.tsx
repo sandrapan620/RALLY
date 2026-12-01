@@ -8,9 +8,11 @@ import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
 import { ShiftManageList } from '@/components/manage/ShiftManageList';
 import { ReplacementRow } from '@/components/replacements/ReplacementRow';
-import { AppText, Button, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
+import { AppText, Button, Card, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
+import { LEAD_TEAM_ID } from '@/lib/mock/reallocation';
 import { useAttendance, useGroupProgress } from '@/lib/queries/dashboard';
 import { useProfile } from '@/lib/queries/manage';
+import { useLeadTeamPool, useRebalancePlan } from '@/lib/queries/reallocation';
 import { useReplacementRequests } from '@/lib/queries/replacements';
 import { strings } from '@/lib/strings';
 import { colors } from '@/lib/theme';
@@ -23,7 +25,9 @@ export default function LeadGroup() {
   const attendance = useAttendance();
   const progress = useGroupProgress();
   const cover = useReplacementRequests();
-  const queries = [profile, attendance, progress, cover];
+  const rebalancePlan = useRebalancePlan();
+  const pool = useLeadTeamPool();
+  const queries = [profile, attendance, progress, cover, rebalancePlan, pool];
   const refetchAll = () => queries.forEach((q) => void q.refetch());
   const refreshing = queries.some((q) => q.isRefetching);
 
@@ -46,6 +50,10 @@ export default function LeadGroup() {
   const rows = (attendance.data ?? []).filter((r) => r.groupName === groupName && r.status !== 'later');
   const groupProgress = (progress.data ?? []).find((g) => g.groupName === groupName);
   const openCover = (cover.data ?? []).filter((r) => r.status !== 'confirmed');
+  const plan = rebalancePlan.data;
+  const incoming = plan && plan.status !== 'draft' ? plan.moves.filter((m) => m.toTeamId === LEAD_TEAM_ID).length : 0;
+  const poolPoints = pool.data?.pool ?? 0;
+  const r = strings.rebalance;
 
   return (
     <ScreenBackground>
@@ -55,6 +63,27 @@ export default function LeadGroup() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refetchAll} tintColor={colors.primary} />}
         >
           <ScreenHeader title={groupName} />
+
+          {/* Pitch demo: new teammates from the rebalance, then team points to split. */}
+          {incoming > 0 ? (
+            <Card tone="highlight">
+              <AppText variant="headline">
+                {plan?.status === 'approved' ? r.incoming.approved(incoming) : r.incoming.title(incoming)}
+              </AppText>
+              <Button
+                label={r.incoming.review}
+                size="md"
+                variant={plan?.status === 'approved' ? 'secondary' : 'primary'}
+                onPress={() => router.push('/rebalance/approve')}
+              />
+            </Card>
+          ) : null}
+          {poolPoints > 0 ? (
+            <Card tone="highlight">
+              <AppText variant="headline">★ {r.pool.card(poolPoints)}</AppText>
+              <Button label={r.pool.split} size="md" variant="accent" onPress={() => router.push('/rebalance/split')} />
+            </Card>
+          ) : null}
 
           <View className="gap-2">
             <SectionHeader title={d.attendance.title} />

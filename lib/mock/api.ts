@@ -1,4 +1,5 @@
 import { AppError } from '@/lib/errors';
+import { recordPointAward } from '@/lib/pointsCelebration';
 import { getScenario } from './scenario';
 
 /**
@@ -164,6 +165,8 @@ const pointsHistory: PointsEntry[] = [
   { id: 'p5', reason: 'task_completed', detail: 'Prepare welcome kits', points: 10, at: todayAt(8, 0, -2) },
   { id: 'p6', reason: 'incident_confirmed', detail: 'Spill near Gate A', points: 10, at: todayAt(10, 0, -2) },
 ];
+/** Award each completed task once; undoing a tick never removes earned points. */
+const awardedTaskIds = new Set<string>();
 
 /** The venue's printed 6-digit short_code for the sample. */
 const VENUE_SHORT_CODE = '246810';
@@ -187,7 +190,10 @@ export const taskChanges = {
 
 /** Append-only, like point_ledger: the database trigger adds a row, never edits one. */
 export function awardPoints(entry: Omit<PointsEntry, 'id'>): void {
-  pointsHistory.push({ ...entry, id: `p${pointsHistory.length + 1}` });
+  const before = pointsHistory.reduce((sum, item) => sum + item.points, 0);
+  const id = `p${pointsHistory.length + 1}`;
+  pointsHistory.push({ ...entry, id });
+  recordPointAward({ id, reason: entry.reason, points: entry.points }, before);
 }
 /** Last request_id per task, so a retried tick is ignored like the server will. */
 const taskRequests = new Map<string, string>();
@@ -250,7 +256,14 @@ export const mockApi = {
     if (taskRequests.get(id) === requestId) return;
     taskRequests.set(id, requestId);
     const task = tasks.find((t) => t.id === id);
-    if (task) task.completed = completed;
+    if (task) {
+      const newlyCompleted = completed && !task.completed && !awardedTaskIds.has(id);
+      task.completed = completed;
+      if (newlyCompleted) {
+        awardedTaskIds.add(id);
+        awardPoints({ reason: 'task_completed', detail: task.title, points: task.points, at: new Date().toISOString() });
+      }
+    }
   },
   async getPointsHistory(): Promise<PointsEntry[]> {
     await wait();

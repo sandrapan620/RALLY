@@ -2,6 +2,8 @@ import { IconChevronRight } from '@tabler/icons-react-native';
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
+import { RallyMascot } from '@/components/mascot/RallyMascot';
+import { RallySpeechBubble } from '@/components/mascot/RallySpeechBubble';
 import { AppText, PressableScale } from '@/components/ui';
 import { formatDayShort, formatTimeRange } from '@/lib/format';
 import type { CoverOffer } from '@/lib/mock/replacements';
@@ -43,14 +45,16 @@ function OfferCard({ item }: { item: CoverOffer }) {
       onPress={() => router.push({ pathname: '/cover/[id]', params: { id: offer.id } })}
       accessibilityRole="button"
       accessibilityLabel={held ? s.offerCardHeldA11y(request.shift.roleName, when) : s.offerCardA11y(request.shift.roleName, when)}
-      className="flex-row items-center gap-3 rounded-card bg-peachTint p-4"
+      className="min-h-24 flex-row items-center gap-2 rounded-card bg-peachTint p-4"
       style={{ boxShadow: shadow.card }}
     >
-      <AppText variant="title2" importantForAccessibility="no">
-        {held ? '🤝' : '🙋'}
-      </AppText>
-      <View className="flex-1 gap-0.5">
-        <AppText variant="headline">{held ? s.offerCardHeld : s.offerCardTitle}</AppText>
+      <View importantForAccessibility="no-hide-descendants">
+        <RallyMascot size={68} motion="float" />
+      </View>
+      <View className="flex-1 gap-1.5">
+        <RallySpeechBubble>
+          <AppText variant="headline">{held ? s.offerCardHeld : s.offerCardTitle}</AppText>
+        </RallySpeechBubble>
         <AppText variant="bodyStrong">{request.shift.roleName}</AppText>
         <AppText tone="ink2" numeric>
           {when}

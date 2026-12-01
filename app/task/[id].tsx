@@ -3,6 +3,7 @@ import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { TaskCompleteButton } from '@/components/tasks/TaskCompleteButton';
+import { TaskAwardFeedback } from '@/components/tasks/TaskAwardFeedback';
 import {
   AppText,
   BottomActionBar,
@@ -90,6 +91,7 @@ export default function TaskDetails() {
         <BottomActionBar>
           <TaskCompleteButton task={data} />
         </BottomActionBar>
+        <TaskAwardFeedback />
       </SafeAreaView>
     </ScreenBackground>
   );

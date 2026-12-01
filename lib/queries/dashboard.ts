@@ -23,6 +23,11 @@ export function useAttendance() {
   });
 }
 
+/** Match days at the venue, for the Dashboard calendar. */
+export function useEventDays() {
+  return useQuery({ queryKey: ['dashboard', 'eventDays'], queryFn: () => dashboardApi.getEventDays(), staleTime: Infinity });
+}
+
 export function isBehind(group: GroupProgress): boolean {
   return group.overdue > 0;
 }

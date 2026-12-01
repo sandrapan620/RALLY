@@ -1,11 +1,15 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
+import { PointsCompanion } from '@/components/points/PointsCompanion';
 import { AppText, Card, EmptyState, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
 import { formatDayShort } from '@/lib/format';
 import { usePoints } from '@/lib/queries/home';
 import { usePointsHistory } from '@/lib/queries/points';
+import { takePendingPointsCelebration, type PointsCelebration } from '@/lib/pointsCelebration';
 import { strings } from '@/lib/strings';
 import { colors } from '@/lib/theme';
 
@@ -15,6 +19,21 @@ const s = strings.preview.points;
 export default function PointsScreen() {
   const points = usePoints();
   const history = usePointsHistory();
+  const [celebration, setCelebration] = useState<PointsCelebration | null>(null);
+
+  useFocusEffect(useCallback(() => {
+    if (!points.data || !history.data) return;
+    // Only consume while this tab is visible. Awards earned on another screen
+    // remain queued until the volunteer actually comes here.
+    const earned = takePendingPointsCelebration();
+    if (earned) setCelebration(earned);
+  }, [points.data, history.data]));
+
+  useEffect(() => {
+    if (!celebration) return;
+    const timeout = setTimeout(() => setCelebration(null), celebration.milestone === null ? 2500 : 3800);
+    return () => clearTimeout(timeout);
+  }, [celebration]);
 
   if (points.isPending || history.isPending) {
     return (
@@ -50,16 +69,7 @@ export default function PointsScreen() {
         >
           <ScreenHeader title={s.title} />
 
-          <Card tone="highlight" className="items-center gap-1 py-7">
-            <AppText variant="label">{s.balanceLabel}</AppText>
-            <AppText variant="display" numeric>
-              {points.data.balance}
-            </AppText>
-            <AppText variant="headline">{s.balanceUnit}</AppText>
-            <AppText tone="ink2" className="pt-2 text-center">
-              {s.explanation}
-            </AppText>
-          </Card>
+          <PointsCompanion balance={points.data.balance} celebration={celebration} />
 
           <View className="gap-3">
             <AppText variant="title2">{s.historyTitle}</AppText>
