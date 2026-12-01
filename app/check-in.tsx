@@ -21,6 +21,7 @@ import type { Shift } from '@/lib/mock/api';
 import { useCheckIn, useCheckInStatus, useCheckOut } from '@/lib/queries/checkIn';
 import { useTodayShift } from '@/lib/queries/shifts';
 import { strings } from '@/lib/strings';
+import { TaskAwardFeedback } from '@/components/tasks/TaskAwardFeedback';
 
 const s = strings.preview.checkIn;
 const CHECK_IN_OPENS_MIN = 30;
@@ -259,6 +260,7 @@ function Summary({ shift, checkedInAt, checkedOutAt, onClose, onDone }: SummaryP
           </View>
         </Card>
       </ScrollView>
+      <TaskAwardFeedback />
     </Frame>
   );
 }
