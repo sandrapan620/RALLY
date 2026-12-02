@@ -11,7 +11,7 @@ type MonthGridProps = {
 
 /**
  * Month view of the Dashboard calendar. Matches DayStrip: the selected day sits
- * in a coral circle (brand, not status) and a dot marks days with an event.
+ * in a peach circle (brand, not status) and a dot marks days with an event.
  */
 export function MonthGrid({ weeks, selectedKey, onSelect }: MonthGridProps) {
   return (
@@ -40,12 +40,12 @@ export function MonthGrid({ weeks, selectedKey, onSelect }: MonthGridProps) {
                 wrapperStyle={{ flex: 1 }}
                 className="min-h-touch items-center justify-center gap-0.5"
               >
-                <View className={`h-9 w-9 items-center justify-center rounded-pill ${selected ? 'bg-coral' : ''}`}>
+                <View className={`h-9 w-9 items-center justify-center rounded-pill ${selected ? 'bg-peach' : ''}`}>
                   <AppText variant="bodyStrong" numeric>
                     {d.day}
                   </AppText>
                 </View>
-                <View className={`h-1.5 w-1.5 rounded-pill bg-accent ${d.hasShift && !selected ? '' : 'opacity-0'}`} />
+                <View className={`h-1.5 w-1.5 rounded-pill bg-accent ${d.hasShift ? '' : 'opacity-0'}`} />
               </PressableScale>
             );
           })}

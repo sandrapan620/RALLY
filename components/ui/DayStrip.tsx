@@ -23,9 +23,9 @@ export type DayStripProps = {
 };
 
 /**
- * Week strip for the Home calendar. The selected day's number sits in a coral
+ * Week strip for the Home calendar. The selected day's number sits in a peach
  * circle (brand, not status). A dot under the number marks days with shifts;
- * it's hidden on the selected day, whose shifts are listed below the strip.
+ * it stays visible on the selected day too.
  */
 export function DayStrip({ days, selectedKey, onSelect }: DayStripProps) {
   return (
@@ -49,12 +49,12 @@ export function DayStrip({ days, selectedKey, onSelect }: DayStripProps) {
             <AppText variant="caption" tone="ink2" className="font-body-medium">
               {d.weekday}
             </AppText>
-            <View className={`h-10 w-10 items-center justify-center rounded-pill ${selected ? 'bg-coral' : ''}`}>
+            <View className={`h-10 w-10 items-center justify-center rounded-pill ${selected ? 'bg-peach' : ''}`}>
               <AppText variant="headline" numeric>
                 {d.day}
               </AppText>
             </View>
-            <View className={`h-1.5 w-1.5 rounded-pill bg-accent ${d.hasShift && !selected ? '' : 'opacity-0'}`} />
+            <View className={`h-1.5 w-1.5 rounded-pill bg-accent ${d.hasShift ? '' : 'opacity-0'}`} />
           </PressableScale>
         );
       })}

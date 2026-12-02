@@ -12,6 +12,7 @@ import {
   CodeInput,
   EmptyState,
   ErrorState,
+  IconButton,
   LoadingState,
   ScreenBackground,
 } from '@/components/ui';
@@ -81,8 +82,12 @@ function Frame({ onClose, children, footer }: { onClose: () => void; children: R
   return (
     <ScreenBackground>
       <SafeAreaView className="flex-1" edges={['top', 'left', 'right']}>
-        <View className="flex-row justify-end px-3">
-          <Button label={s.close} onPress={onClose} variant="ghost" size="md" />
+        <View className="h-14 items-end justify-center px-4">
+          <IconButton
+            icon={<AppText variant="headline">✕</AppText>}
+            onPress={onClose}
+            accessibilityLabel={s.close}
+          />
         </View>
         {children}
         {footer}

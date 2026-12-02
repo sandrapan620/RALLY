@@ -35,8 +35,8 @@ export function AttendanceCard({ plan }: { plan: Plan }) {
       <View className="flex-row items-center gap-5" accessible accessibilityLabel={s.a11y(plan.checkedIn, plan.signedUp)}>
         <DonutChart
           segments={[
-            { value: plan.checkedIn, color: colors.success },
-            { value: missing, color: colors.warn },
+            { value: plan.checkedIn, color: colors.accent },
+            { value: missing, color: colors.peach },
           ]}
         >
           <AppText variant="title2" numeric>
@@ -44,8 +44,8 @@ export function AttendanceCard({ plan }: { plan: Plan }) {
           </AppText>
         </DonutChart>
         <View className="flex-1 gap-3">
-          <LegendRow color={colors.success} label={s.checkedIn} value={plan.checkedIn} />
-          <LegendRow color={colors.warn} label={s.notHere} value={missing} />
+          <LegendRow color={colors.accent} label={s.checkedIn} value={plan.checkedIn} />
+          <LegendRow color={colors.peach} label={s.notHere} value={missing} />
         </View>
       </View>
       <Button

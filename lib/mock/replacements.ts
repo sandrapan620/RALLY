@@ -72,10 +72,10 @@ export type CoverOffer = { offer: ReplacementOffer; request: ReplacementRequest 
 export type Scope = 'lead' | 'manager';
 
 export const ME_ID = 'me';
-const ME_NAME = 'Maya';
+const ME_NAME = 'Jenaba Sow';
 const LEAD_GROUP_ID = 'b';
 /** Who acts in the preview for each role (matches the chat sample). */
-const ACTOR: Record<Scope, string> = { lead: 'Jordan Lee', manager: 'Sam Rivera' };
+const ACTOR: Record<Scope, string> = { lead: 'Chelsea Lee', manager: 'Sandra Pan' };
 const COVER_POINTS = 30;
 /** Sample volunteers can't tap anything, so the first one asked "accepts" after this long. */
 const SIMULATED_ACCEPT_MS = 6000;
@@ -96,7 +96,7 @@ let nextId = 1;
 const uid = (prefix: string) => `${prefix}${Date.now().toString(36)}${nextId++}`;
 
 const groups: Record<string, { name: string; leadName: string }> = {
-  b: { name: 'Group B · Gate crew', leadName: 'Jordan Lee' },
+  b: { name: 'Group B · Gate crew', leadName: 'Chelsea Lee' },
   c: { name: 'Group C · Wayfinding', leadName: 'Casey Morgan' },
 };
 
@@ -107,7 +107,7 @@ const members: Member[] = [
   { id: 'lena', name: 'Lena Ortiz', groupId: 'b' },
   { id: 'marcus', name: 'Marcus Chen', groupId: 'b' },
   { id: 'dev', name: 'Dev Kapoor', groupId: 'b' },
-  { id: 'priya', name: 'Priya Shah', groupId: 'c' },
+  { id: 'priya', name: 'Jingwen Sun', groupId: 'c' },
   { id: 'tom', name: 'Tom Brooks', groupId: 'c' },
   { id: 'kim', name: 'Kim Nguyen', groupId: 'c' },
 ];
@@ -144,8 +144,8 @@ const requests: ReplacementRequest[] = [
     status: 'open',
     coverPoints: COVER_POINTS,
     offers: [
-      { id: 'o1', requestId: 'r1', volunteerId: ME_ID, volunteerName: ME_NAME, status: 'sent', sentByName: 'Jordan Lee', sentAt: minutesAgo(50), respondedAt: null },
-      { id: 'o2', requestId: 'r1', volunteerId: 'lena', volunteerName: 'Lena Ortiz', status: 'declined', sentByName: 'Jordan Lee', sentAt: minutesAgo(50), respondedAt: minutesAgo(30) },
+      { id: 'o1', requestId: 'r1', volunteerId: ME_ID, volunteerName: ME_NAME, status: 'sent', sentByName: 'Chelsea Lee', sentAt: minutesAgo(50), respondedAt: null },
+      { id: 'o2', requestId: 'r1', volunteerId: 'lena', volunteerName: 'Lena Ortiz', status: 'declined', sentByName: 'Chelsea Lee', sentAt: minutesAgo(50), respondedAt: minutesAgo(30) },
     ],
     confirmedByName: null,
     confirmedAt: null,
@@ -173,7 +173,7 @@ const requests: ReplacementRequest[] = [
     status: 'held',
     coverPoints: COVER_POINTS,
     offers: [
-      { id: 'o3', requestId: 'r3', volunteerId: 'kim', volunteerName: 'Kim Nguyen', status: 'accepted', sentByName: 'Sam Rivera', sentAt: minutesAgo(90), respondedAt: minutesAgo(40) },
+      { id: 'o3', requestId: 'r3', volunteerId: 'kim', volunteerName: 'Kim Nguyen', status: 'accepted', sentByName: 'Sandra Pan', sentAt: minutesAgo(90), respondedAt: minutesAgo(40) },
     ],
     confirmedByName: null,
     confirmedAt: null,

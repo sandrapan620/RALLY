@@ -8,8 +8,6 @@ export const strings = {
   },
   placeholder: {
     comingSoon: 'This screen is a placeholder. It gets built in a later task.',
-    devNavTitle: 'Preview a role',
-    devNavHint: 'Developer shortcut until sign-in is built.',
     switchRole: 'Switch role',
   },
   roles: {
@@ -47,66 +45,20 @@ export const strings = {
     welcome: {
       tagline: 'Show up. Earn points.',
       start: 'Get started',
-      preview: 'Preview a role',
       features: [
         { emoji: '📅', title: 'Know where to be', body: 'See your shifts and check in at the venue.' },
         { emoji: '🤝', title: 'Help your team', body: 'Keep up with tasks and messages from your group.' },
         { emoji: '⭐', title: 'See your impact', body: 'Earn points for every shift and task.' },
       ],
     },
-    email: {
-      title: 'Your email',
-      label: 'Email',
-      placeholder: 'you@example.com',
-      invalid: 'Enter a valid email.',
-      send: 'Send code',
-    },
-    code: {
-      title: 'Check your email',
-      sentTo: (email: string) => `Code sent to ${email}`,
-      resend: 'Send a new code',
-      resent: 'New code sent.',
-      verify: 'Verify',
-    },
-    age: {
-      title: 'Are you 18 or older?',
-      body: 'Volunteers must be 18+.',
-      yes: "Yes, I'm 18+",
-      no: "No, I'm not",
-      under: 'Sorry, you need to be 18 or older to volunteer.',
-    },
-    join: {
-      title: 'Join your event',
-      label: 'Event code',
-      help: 'From your invite email.',
-      join: 'Join',
-    },
-    role: {
-      title: 'How are you helping?',
-      continue: 'Continue',
+    chooseRole: {
+      title: 'Choose a role',
       options: {
-        volunteer: { title: 'Volunteer', body: 'Work shifts and tasks' },
-        lead: { title: 'Lead', body: 'Run a group · needs manager approval' },
-        manager: { title: 'Manager', body: 'Run the venue · needs manager approval' },
+        volunteer: { emoji: '🙋', title: 'Volunteer' },
+        lead: { emoji: '🧭', title: 'Volunteer lead' },
+        manager: { emoji: '📋', title: 'Manager' },
       },
-    },
-    pending: {
-      title: 'Waiting for approval',
-      body: (role: string) => `A manager will confirm you as ${role}.`,
-      continue: 'Continue as volunteer',
-    },
-    group: {
-      title: "You're in",
-      lead: 'Lead',
-      venue: 'Venue',
-      confirm: 'Looks good',
-    },
-    notifications: {
-      title: 'Turn on alerts?',
-      body: 'We’ll only alert you about things that need you:',
-      examples: ['Shift changes and swap requests', 'Announcements from your manager', 'Direct messages'],
-      allow: 'Turn on',
-      skip: 'Not now',
+      open: (role: string) => `Open the ${role} app`,
     },
   },
   home: {
@@ -345,8 +297,6 @@ export const strings = {
     flowA11y: (summary: string) => `Moves: ${summary}`,
     flowPart: (from: string, n: number, to: string) => `${n} from ${from} to ${to}`,
     moveIn: (n: number) => `+${n}`,
-    route: (from: string, to: string) => `${from} → ${to}`,
-    moveA11y: (name: string, from: string, to: string) => `${name}, from ${from} to ${to}`,
     moveStatus: {
       proposed: 'Proposed',
       waiting: (lead: string) => `Waiting on ${lead}`,
@@ -616,7 +566,7 @@ export const strings = {
     openPage: (title: string) => `Open demo page: ${title}`,
     reset: { title: 'Reset rebalance demo', body: 'Back to 60 of 100 checked in' },
     pages: {
-      onboarding: { title: 'Onboarding', body: 'Welcome, email sign-in and 6-digit code' },
+      onboarding: { title: 'Onboarding', body: 'Welcome and role picker' },
       home: { title: 'Home', body: 'Week calendar and today’s shift' },
       shift: { title: 'Shift detail', body: 'Time, place, lead and check-in' },
       checkIn: { title: 'QR check-in', body: 'Scan the venue code or type it' },
@@ -647,7 +597,6 @@ export const strings = {
     },
   },
   a11y: {
-    openRole: (role: string) => `Preview the ${role} app`,
     goHome: 'Go to the start screen',
   },
   preview: {

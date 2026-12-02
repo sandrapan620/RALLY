@@ -14,7 +14,7 @@ Chosen 2026-11-05 from three options built from the Figma "Design Inspo" board
 These put PRD section 4.4 (design principles) into practice: glanceable in sunlight and crowds, urgency has its own color, celebrate rather than nag, English first, and accessible to **WCAG 2.2 AA**.
 
 1. **Red is only for incidents and severity.** Use `danger`, `severity-*`, and `Button variant="danger"` only for incidents.
-2. **Coral is brand only.** It's for the mascot and the selected day in `DayStrip`. Coral looks red, so it is **never** a status color.
+2. **Coral is brand only.** It's for the mascot. The selected calendar day uses `peach` with an `ink` number. Coral looks red, so it is **never** a status color.
 3. **Points use yellow (`points`). Success uses green (`success`).**
    **Celebrate, don't nag:** show progress and points earned. Never show lost points, and never show no-shows to volunteers.
 4. **Never use color alone.** Every status has a symbol or a word: `SeverityChip` shows ○ ◐ ▲ ◆ plus a label, and `Chip` takes a `glyph`.
