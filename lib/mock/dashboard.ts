@@ -67,7 +67,7 @@ const seeds: Seed[] = [
   { id: 'lena', name: 'Lena Ortiz', roleName: 'Gate greeter', groupName: B, start: -45 },
   { id: 'dev', name: 'Dev Kapoor', roleName: 'Bag check', groupName: B, start: -60, checkIn: -38 },
   { id: 'sofia', name: 'Sofia Lopez', roleName: 'Bag check', groupName: B, start: -30 },
-  { id: 'priya', name: 'Priya Shah', roleName: 'Wayfinding', groupName: C, start: -90, checkIn: -95 },
+  { id: 'priya', name: 'Jingwen Sun', roleName: 'Wayfinding', groupName: C, start: -90, checkIn: -95 },
   { id: 'kim', name: 'Kim Nguyen', roleName: 'Wayfinding', groupName: C, start: -300, hours: 4 },
   { id: 'tom', name: 'Tom Brooks', roleName: 'Wayfinding', groupName: C, start: -5 },
   { id: 'rosa', name: 'Rosa Diaz', roleName: 'Concessions', groupName: A, start: 20 },
@@ -99,7 +99,7 @@ function groupTasks(): { groupId: string; groupName: string; leadName: string; t
     {
       groupId: 'b',
       groupName: B,
-      leadName: 'Jordan Lee',
+      leadName: 'Chelsea Lee',
       tasks: [
         ...volunteerSnapshot.tasks(),
         { dueAt: fromNow(-180), completed: true },
@@ -189,7 +189,7 @@ export const dashboardApi = {
         withStatus(
           {
             id: 'me',
-            name: 'Maya',
+            name: 'Jenaba Sow',
             roleName: maya.roleName,
             groupName: maya.groupName,
             startsAt: maya.startsAt,

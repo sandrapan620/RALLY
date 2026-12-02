@@ -10,7 +10,7 @@ import type { Station, Team, Volunteer } from '../model/rebalance';
 
 export const teams: Team[] = [
   { id: 'a', name: 'Concessions', leadName: 'Morgan Ellis' },
-  { id: 'b', name: 'Gate crew', leadName: 'Jordan Lee' },
+  { id: 'b', name: 'Gate crew', leadName: 'Chelsea Lee' },
   { id: 'c', name: 'Wayfinding', leadName: 'Casey Morgan' },
 ];
 
@@ -44,7 +44,7 @@ const named: Record<string, { id: string; name: string }[]> = {
     { id: 'omar', name: 'Omar Haddad' },
   ],
   b: [
-    { id: 'me', name: 'Maya' },
+    { id: 'me', name: 'Jenaba Sow' },
     { id: 'ari', name: 'Ari Patel' },
     { id: 'lena', name: 'Lena Ortiz' },
     { id: 'marcus', name: 'Marcus Chen' },
@@ -52,7 +52,7 @@ const named: Record<string, { id: string; name: string }[]> = {
     { id: 'sofia', name: 'Sofia Lopez' },
   ],
   c: [
-    { id: 'priya', name: 'Priya Shah' },
+    { id: 'priya', name: 'Jingwen Sun' },
     { id: 'tom', name: 'Tom Brooks' },
     { id: 'kim', name: 'Kim Nguyen' },
   ],

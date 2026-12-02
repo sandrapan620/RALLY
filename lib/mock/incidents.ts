@@ -66,9 +66,9 @@ export type NewIncident = {
 export const STATUS_ORDER: IncidentStatus[] = ['submitted', 'under_review', 'in_progress', 'resolved'];
 
 export const ME_ID = 'me';
-const ME_NAME = 'Maya';
+const ME_NAME = 'Jenaba Sow';
 /** The manager acting in the preview (matches the chat sample). */
-const MANAGER_NAME = 'Sam Rivera';
+const MANAGER_NAME = 'Sandra Pan';
 const VENUE = 'Rose Bowl';
 
 const DELAY_MS = 600;
@@ -129,7 +129,7 @@ const incidents: Incident[] = [
       {
         id: 'u5',
         kind: 'instruction',
-        note: 'Thanks Maya. Please keep people off the ramp until facilities arrives.',
+        note: 'Thanks Jenaba. Please keep people off the ramp until facilities arrives.',
         actorName: MANAGER_NAME,
         at: minutesAgo(20),
       },
@@ -148,13 +148,13 @@ const incidents: Incident[] = [
     venueName: VENUE,
     photoUri: null,
     reporterId: 'priya',
-    reporterName: 'Priya Shah',
+    reporterName: 'Jingwen Sun',
     createdAt: minutesAgo(52),
     acknowledgedBy: MANAGER_NAME,
     acknowledgedAt: minutesAgo(48),
     reporterSeenAt: null,
     updates: [
-      { id: 'u6', kind: 'status', status: 'submitted', actorName: 'Priya Shah', at: minutesAgo(52) },
+      { id: 'u6', kind: 'status', status: 'submitted', actorName: 'Jingwen Sun', at: minutesAgo(52) },
       { id: 'u7', kind: 'severity', severity: 'low', actorName: MANAGER_NAME, at: minutesAgo(48) },
       { id: 'u8', kind: 'status', status: 'under_review', actorName: MANAGER_NAME, at: minutesAgo(48) },
       { id: 'u9', kind: 'status', status: 'in_progress', actorName: MANAGER_NAME, at: minutesAgo(40) },

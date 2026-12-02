@@ -60,7 +60,7 @@ export type CheckIn = { shiftId: string; checkedInAt: string; checkedOutAt: stri
 const DELAY_MS = 450;
 const wait = () => new Promise((r) => setTimeout(r, DELAY_MS));
 
-const group: Group = { name: 'Group B · Gate crew', leadName: 'Jordan Lee', venueName: 'Rose Bowl' };
+const group: Group = { name: 'Group B · Gate crew', leadName: 'Chelsea Lee', venueName: 'Rose Bowl' };
 
 /** Shifts are built relative to today so the sample always has a "today". */
 function sampleShifts(): Shift[] {
@@ -224,7 +224,7 @@ export const mockApi = {
   },
   async getMe(): Promise<Me> {
     await wait();
-    return { firstName: 'Maya' };
+    return { firstName: 'Jenaba' };
   },
   async getPoints(): Promise<Points> {
     await wait();

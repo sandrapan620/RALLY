@@ -28,7 +28,7 @@ export type Message = {
 };
 
 export const ME_ID = 'me';
-const ME_NAME = 'Maya';
+const ME_NAME = 'Jenaba Sow';
 
 const DELAY_MS = 350;
 const wait = () => new Promise((r) => setTimeout(r, DELAY_MS));
@@ -38,10 +38,10 @@ function minutesAgo(minutes: number): string {
 }
 
 const members: ChatMember[] = [
-  { id: 'jordan', name: 'Jordan Lee', detail: 'Lead · Group B · Gate crew' },
+  { id: 'jordan', name: 'Chelsea Lee', detail: 'Lead · Group B · Gate crew' },
   { id: 'ari', name: 'Ari Patel', detail: 'Volunteer · Group B · Gate crew' },
-  { id: 'priya', name: 'Priya Shah', detail: 'Volunteer · Wayfinding' },
-  { id: 'sam', name: 'Sam Rivera', detail: 'Manager · Rose Bowl' },
+  { id: 'priya', name: 'Jingwen Sun', detail: 'Volunteer · Wayfinding' },
+  { id: 'sam', name: 'Sandra Pan', detail: 'Manager · Rose Bowl' },
 ];
 const memberName = (id: string) => (id === ME_ID ? ME_NAME : (members.find((m) => m.id === id)?.name ?? ''));
 
@@ -71,7 +71,7 @@ const seeds: Record<string, { kind: ConversationKind; title: string; memberId: s
   },
   'dm-jordan': {
     kind: 'direct',
-    title: 'Jordan Lee',
+    title: 'Chelsea Lee',
     memberId: 'jordan',
     unread: 1,
     messages: [
@@ -81,7 +81,7 @@ const seeds: Record<string, { kind: ConversationKind; title: string; memberId: s
   },
   'dm-priya': {
     kind: 'direct',
-    title: 'Priya Shah',
+    title: 'Jingwen Sun',
     memberId: 'priya',
     unread: 0,
     messages: [

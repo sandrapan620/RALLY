@@ -63,15 +63,15 @@ let nextId = 1;
 const uid = (prefix: string) => `${prefix}${Date.now().toString(36)}${nextId++}`;
 
 const people: Person[] = [
-  { id: ME_ID, name: 'Maya' },
-  { id: 'jordan', name: 'Jordan Lee' },
+  { id: ME_ID, name: 'Jenaba Sow' },
+  { id: 'jordan', name: 'Chelsea Lee' },
   { id: 'ari', name: 'Ari Patel' },
   { id: 'lena', name: 'Lena Ortiz' },
   { id: 'marcus', name: 'Marcus Chen' },
   { id: 'dev', name: 'Dev Kapoor' },
   { id: 'sofia', name: 'Sofia Lopez' },
   { id: 'casey', name: 'Casey Morgan' },
-  { id: 'priya', name: 'Priya Shah' },
+  { id: 'priya', name: 'Jingwen Sun' },
   { id: 'tom', name: 'Tom Brooks' },
   { id: 'kim', name: 'Kim Nguyen' },
   { id: 'morgan', name: 'Morgan Ellis' },
@@ -114,9 +114,9 @@ const balances: Record<string, number> = {
 };
 
 const profiles: Record<Role, Profile> = {
-  volunteer: { name: 'Maya', roles: ['volunteer'], groupName: 'Group B · Gate crew', venueName: VENUE, eventName: 'LA28' },
-  lead: { name: 'Jordan Lee', roles: ['volunteer', 'lead'], groupName: 'Group B · Gate crew', venueName: VENUE, eventName: 'LA28' },
-  manager: { name: 'Sam Rivera', roles: ['manager'], groupName: null, venueName: VENUE, eventName: 'LA28' },
+  volunteer: { name: 'Jenaba Sow', roles: ['volunteer'], groupName: 'Group B · Gate crew', venueName: VENUE, eventName: 'LA28' },
+  lead: { name: 'Chelsea Lee', roles: ['volunteer', 'lead'], groupName: 'Group B · Gate crew', venueName: VENUE, eventName: 'LA28' },
+  manager: { name: 'Sandra Pan', roles: ['manager'], groupName: null, venueName: VENUE, eventName: 'LA28' },
 };
 
 function assertGroup(groupId: string, scope: Scope): void {

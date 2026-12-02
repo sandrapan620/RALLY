@@ -7,7 +7,7 @@
  *
  * Rules (see docs/design-system.md):
  * - Red (`danger`, `severity.high/critical`) is ONLY for incidents and severity.
- * - Coral is brand/mascot/selected-day only — it reads as red, so never use it for status.
+ * - Coral is brand/mascot only — it reads as red, so never use it for status. Peach marks the selected calendar day.
  * - Points use `points` (yellow); success uses `success` (green).
  * - Every colored status also carries an icon or label, never color alone.
  */

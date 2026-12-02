@@ -4,7 +4,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { ForecastCard } from '@/components/rebalance/ForecastCard';
 import { MoveFlow } from '@/components/rebalance/MoveFlow';
-import { MoveRow } from '@/components/rebalance/MoveRow';
 import { StationsFilledCard } from '@/components/rebalance/StationsFilledCard';
 import { AppText, BottomActionBar, Button, Card, Chip, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
@@ -16,7 +15,7 @@ const s = strings.rebalance;
 
 /**
  * Manager: the day-of rebalance after the T−15 check-in. Critical stations
- * filled before vs after, the proposed moves as a flow and a list, the flex
+ * filled before vs after, the proposed moves as a flow, the flex
  * tasks paused, and the station forecast. Simulated data (pitch demo).
  */
 export default function RebalanceScreen() {
@@ -60,11 +59,6 @@ export default function RebalanceScreen() {
                 {p.status === 'approved' ? <Chip label={s.moveStatus.approved} tone="success" glyph="✓" /> : null}
               </View>
               <MoveFlow moves={p.moves} />
-              <View>
-                {p.moves.map((move) => (
-                  <MoveRow key={move.id} move={move} />
-                ))}
-              </View>
             </Card>
           ) : null}
 
