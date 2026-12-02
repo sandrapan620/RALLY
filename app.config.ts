@@ -5,6 +5,7 @@ import type { ExpoConfig } from 'expo/config';
  * Never put secrets here (it is bundled into the app). Supabase URL and the
  * publishable key come from EXPO_PUBLIC_* env vars, read in lib/supabase.ts.
  * web app enabled - comment to trigger deploy preview on Vercel. See https://docs.expo.dev/guides/deploying-to-vercel/
+ * Sandra is making an edit to redeploy on Vercel (12/1)
  */
 const config: ExpoConfig = {
   name: 'RALLY',
@@ -32,6 +33,7 @@ const config: ExpoConfig = {
   },
   web: {
     bundler: 'metro',
+    output: "single",
     favicon: './assets/favicon.png',
   },
   plugins: [
