@@ -76,16 +76,23 @@ export function TaskAwardFeedback() {
         onRequestClose={close}
       >
         <View className="flex-1 items-center justify-center bg-ink/40 px-6">
-          <Card className="w-full items-center gap-3 px-5 py-6" accessibilityViewIsModal>
-            <Image source={happyStar} resizeMode="contain" className="h-24 w-24" accessible={false} />
-            <AppText variant="title2" accessibilityRole="header">{s.rewardTitle}</AppText>
-            <AppText variant="headline" numeric>{s.rewardEarned(award?.points ?? 0)}</AppText>
-            <AppText className="text-center" tone="ink2">{s.rewardBody}</AppText>
-            <View className="w-full gap-2 pt-2">
-              <Button label={s.rewardViewPoints} onPress={viewPoints} fullWidth />
-              <Button label={s.rewardLater} variant="ghost" onPress={close} fullWidth />
-            </View>
-          </Card>
+          <View style={{ width: '100%', maxWidth: 340, alignSelf: 'center' }}>
+            <Card className="w-full items-center gap-3 px-5 py-6" accessibilityViewIsModal>
+              <Image
+                source={happyStar}
+                resizeMode="contain"
+                style={{ width: 96, height: 96 }}
+                accessible={false}
+              />
+              <AppText variant="title2" accessibilityRole="header">{s.rewardTitle}</AppText>
+              <AppText variant="headline" numeric>{s.rewardEarned(award?.points ?? 0)}</AppText>
+              <AppText className="text-center" tone="ink2">{s.rewardBody}</AppText>
+              <View className="w-full gap-2 pt-2">
+                <Button label={s.rewardViewPoints} onPress={viewPoints} fullWidth />
+                <Button label={s.rewardLater} variant="ghost" onPress={close} fullWidth />
+              </View>
+            </Card>
+          </View>
         </View>
       </Modal>
     </>
