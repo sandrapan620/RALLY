@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ConversationRow } from '@/components/chat/ConversationRow';
 import { YourReportsSection } from '@/components/incidents/YourReportsSection';
 import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
-import { AppText, Button, EmptyState, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
+import { AddButton, AppText, EmptyState, ErrorState, LoadingState, ScreenBackground } from '@/components/ui';
 import { usePreviewRole } from '@/lib/devRole';
 import type { Conversation } from '@/lib/mock/chat';
 import { useConversations } from '@/lib/queries/chat';
@@ -66,7 +66,7 @@ export function ChatInbox() {
         >
           <ScreenHeader
             title={s.title}
-            accessory={<Button label={s.newMessage} onPress={() => router.push('/chat/new')} size="md" />}
+            accessory={<AddButton onPress={() => router.push('/chat/new')} accessibilityLabel={s.newMessage} />}
           />
 
           {list.length === 0 ? (

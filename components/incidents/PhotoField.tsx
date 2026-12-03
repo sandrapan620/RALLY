@@ -21,7 +21,7 @@ type PhotoFieldProps = {
   onChange: (uri: string | null) => void;
 };
 
-/** Optional incident photo, with the "avoid faces" reminder always visible (AGENTS.md). */
+/** Optional incident photo. The "avoid faces" reminder is the photo buttons' screen-reader hint (AGENTS.md). */
 export function PhotoField({ uri, onChange }: PhotoFieldProps) {
   const [cameraDenied, setCameraDenied] = useState(false);
 
@@ -44,9 +44,6 @@ export function PhotoField({ uri, onChange }: PhotoFieldProps) {
   return (
     <View className="gap-2">
       <AppText variant="label">{s.photoLabel}</AppText>
-      <AppText variant="label" tone="ink2">
-        {s.photoReminder}
-      </AppText>
 
       {uri ? (
         <View className="flex-row items-center gap-3 rounded-tile border border-line bg-surface p-2">
@@ -74,6 +71,7 @@ export function PhotoField({ uri, onChange }: PhotoFieldProps) {
               size="md"
               icon={<IconCamera color={colors.ink} size={20} />}
               onPress={() => void take()}
+              accessibilityHint={s.photoReminder}
               fullWidth
             />
           </View>
@@ -84,6 +82,7 @@ export function PhotoField({ uri, onChange }: PhotoFieldProps) {
               size="md"
               icon={<IconPhoto color={colors.ink} size={20} />}
               onPress={() => void choose()}
+              accessibilityHint={s.photoReminder}
               fullWidth
             />
           </View>

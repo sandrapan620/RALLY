@@ -26,7 +26,8 @@ function StatRow({ pct, label, gain }: { pct: number; label: string; gain?: numb
 
 /** Rebalance: share of critical posts staffed before and after the moves. */
 export function StationsFilledCard({ plan }: { plan: Plan }) {
-  const pct = (n: number) => (plan.criticalPosts === 0 ? 100 : Math.round((n / plan.criticalPosts) * 100));
+  // Rounded down, so coverage is never overstated (60 of 62 shows 96%, not 97%).
+  const pct = (n: number) => (plan.criticalPosts === 0 ? 100 : Math.floor((n / plan.criticalPosts) * 100));
   const before = pct(plan.criticalFilledBefore);
   const after = pct(plan.criticalFilledAfter);
 

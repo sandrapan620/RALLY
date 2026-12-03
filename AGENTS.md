@@ -135,7 +135,7 @@ No badges, rewards or responder tables.
 
 - **Row-level security on every table.** No table ships without RLS and a pgTAP test proving a volunteer can't read what they shouldn't. CI fails if a table lacks RLS.
 - **Never** put the Supabase service-role key in app code, `app.config.ts`, or anything bundled. It lives only in Edge Function secrets and CI.
-- Incident photos (may show members of the public): private Storage bucket, short-lived signed URLs, visible only to managers and the reporter, deleted 30 days after the event. The report form reminds volunteers to avoid faces where possible.
+- Incident photos (may show members of the public): private Storage bucket, short-lived signed URLs, visible only to managers and the reporter, deleted 30 days after the event. The report form reminds volunteers to avoid faces where possible. For the prototype this reminder is the photo buttons' accessibility hint, not visible text (design decision, Dec 2026).
 - Location is captured **only** when an incident is submitted.
 - Every lead/manager change to shifts, tasks, severity or points writes to `audit_log`.
 - Never log message bodies, incident descriptions or emails to Sentry or the console.

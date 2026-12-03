@@ -1,15 +1,15 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { ChoiceChips } from '@/components/manage/ChoiceChips';
+import { DateTimeField } from '@/components/manage/DateTimeField';
 import { FieldLabel } from '@/components/manage/FieldLabel';
 import { PersonCheckRow } from '@/components/manage/PersonCheckRow';
-import { TimeStepper } from '@/components/manage/TimeStepper';
 import { StepScreen } from '@/components/layout/StepScreen';
-import { AppText, Button, DayStrip, EmptyState, ErrorState, LoadingState, ScreenBackground, TextField } from '@/components/ui';
+import { AppText, Button, EmptyState, ErrorState, LoadingState, ScreenBackground, TextField } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
-import { atDayMinutes, dayKey, formatTimeRange, minutesOfDay, nextDays } from '@/lib/format';
+import { atDayMinutes, dayKey, formatTimeRange, minutesOfDay } from '@/lib/format';
 import { findConflicts, type ManagedGroup, type ManagedShift, type Person } from '@/lib/mock/manage';
 import { useAllShifts, useGroups, useManagedShifts, usePeople, useSaveShift } from '@/lib/queries/manage';
 import { strings } from '@/lib/strings';
@@ -80,7 +80,6 @@ function ShiftForm({ existing, groups, people, allShifts }: ShiftFormProps) {
   const [end, setEnd] = useState(existing ? minutesOfDay(existing.endsAt) : 13 * 60);
   const [assignees, setAssignees] = useState<string[]>(existing?.assigneeIds ?? []);
 
-  const days = useMemo(() => nextDays(7), []);
   const group = groups.find((g) => g.id === groupId);
   const members = people.filter((p) => group?.memberIds.includes(p.id));
   const startsAt = atDayMinutes(day, start);
@@ -138,14 +137,15 @@ function ShiftForm({ existing, groups, people, allShifts }: ShiftFormProps) {
         </FieldLabel>
       ) : null}
 
-      <FieldLabel label={s.day}>
-        <DayStrip days={days} selectedKey={day} onSelect={setDay} />
-      </FieldLabel>
-
-      <View className="flex-row gap-3">
-        <TimeStepper label={s.start} value={start} onChange={setStart} />
-        <TimeStepper label={s.end} value={end} onChange={setEnd} />
-      </View>
+      <DateTimeField
+        label={s.when}
+        day={day}
+        onChangeDay={setDay}
+        times={[
+          { label: s.start, minutes: start, onChange: setStart },
+          { label: s.end, minutes: end, onChange: setEnd },
+        ]}
+      />
       {end <= start ? (
         <AppText variant="label" tone="ink2">
           {strings.errors.SHIFT_TIMES_INVALID}

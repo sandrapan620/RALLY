@@ -88,13 +88,12 @@ export default function NewIncident() {
         <AppText variant="headline">{s.detailsLabel}</AppText>
         <TextField
           label={s.descriptionLabel}
-          placeholder={s.descriptionPlaceholder}
           value={description}
           onChangeText={setDescription}
           multiline
           textAlignVertical="top"
         />
-        <TextField label={s.whereLabel} placeholder={s.wherePlaceholder} value={whereText} onChangeText={setWhereText} />
+        <TextField label={s.whereLabel} value={whereText} onChangeText={setWhereText} />
         <PhotoField uri={photoUri} onChange={setPhotoUri} />
         <AppText variant="label" tone="ink2">
           📍 {s.locationNote}

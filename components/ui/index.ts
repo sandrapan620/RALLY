@@ -1,3 +1,4 @@
+export * from './AddButton';
 export * from './AppText';
 export * from './BottomActionBar';
 export * from './Button';

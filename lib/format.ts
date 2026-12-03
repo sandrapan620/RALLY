@@ -11,6 +11,7 @@ import { strings } from './strings';
 const time = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
 const dayShort = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 const dayLong = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+const dueDay = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
 const fullDate = new Intl.DateTimeFormat(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 const monthYear = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' });
 
@@ -48,6 +49,11 @@ export function formatDayShort(iso: string): string {
 /** "Thursday, November 13" */
 export function formatDayLong(iso: string): string {
   return dayLong.format(new Date(iso));
+}
+
+/** "Wednesday, Dec 2", for the task due-date picker. */
+export function formatDueDay(iso: string): string {
+  return dueDay.format(new Date(iso));
 }
 
 /** Monday of the week containing `date`, at local midnight. */
