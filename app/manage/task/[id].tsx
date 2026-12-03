@@ -1,13 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 import { ChoiceChips } from '@/components/manage/ChoiceChips';
+import { DateTimeField } from '@/components/manage/DateTimeField';
 import { FieldLabel } from '@/components/manage/FieldLabel';
-import { TimeStepper } from '@/components/manage/TimeStepper';
 import { StepScreen } from '@/components/layout/StepScreen';
-import { AppText, Button, DayStrip, EmptyState, ErrorState, LoadingState, ScreenBackground, TextField } from '@/components/ui';
+import { AppText, Button, EmptyState, ErrorState, LoadingState, ScreenBackground, TextField } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
-import { atDayMinutes, dayKey, minutesOfDay, nextDays } from '@/lib/format';
+import { atDayMinutes, dayKey, minutesOfDay } from '@/lib/format';
 import type { TaskPriority } from '@/lib/mock/api';
 import type { ManagedGroup, ManagedTask, Person } from '@/lib/mock/manage';
 import { useGroups, useManagedTasks, usePeople, useSaveTask } from '@/lib/queries/manage';
@@ -69,7 +69,6 @@ function TaskForm({ existing, groups, people }: TaskFormProps) {
   const [day, setDay] = useState(existing ? dayKey(existing.dueAt) : dayKey(new Date()));
   const [due, setDue] = useState(existing ? minutesOfDay(existing.dueAt) : nextHour());
 
-  const days = useMemo(() => nextDays(7), []);
   const members = people.filter((p) => groups.find((g) => g.id === groupId)?.memberIds.includes(p.id));
 
   const pickGroup = (next: string) => {
@@ -129,10 +128,12 @@ function TaskForm({ existing, groups, people }: TaskFormProps) {
         />
       </FieldLabel>
 
-      <FieldLabel label={s.due}>
-        <DayStrip days={days} selectedKey={day} onSelect={setDay} />
-      </FieldLabel>
-      <TimeStepper label={s.due} value={due} onChange={setDue} />
+      <DateTimeField
+        label={s.due}
+        day={day}
+        onChangeDay={setDay}
+        times={[{ label: s.due, minutes: due, onChange: setDue }]}
+      />
 
       {groups.length > 1 ? (
         <FieldLabel label={s.group}>

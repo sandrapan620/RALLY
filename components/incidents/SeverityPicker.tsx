@@ -12,9 +12,9 @@ type SeverityPickerProps = {
 };
 
 /**
- * Four severity options in a row, each with its glyph, word and severity color
- * (red is allowed here: this is incident severity). The selected level gets a
- * thick ink border and a ✓, and its plain-language hint shows underneath.
+ * Four severity options in a row, each with its word and severity color (red is
+ * allowed here: this is incident severity). The selected level gets a thick ink
+ * border, so selection never relies on color alone.
  */
 export function SeverityPicker({ value, onChange }: SeverityPickerProps) {
   return (
@@ -32,14 +32,11 @@ export function SeverityPicker({ value, onChange }: SeverityPickerProps) {
               accessibilityLabel={`${label}. ${strings.incidents.severityHints[level]}`}
               accessibilityState={{ checked: selected }}
               wrapperStyle={{ flex: 1 }}
-              className={`min-h-[64px] items-center justify-center gap-0.5 rounded-tile px-1 ${
+              className={`min-h-[64px] items-center justify-center rounded-tile px-1 ${
                 selected ? 'border-[3px] border-ink' : 'border-[1.5px] border-transparent'
               }`}
               style={{ backgroundColor: t.bg }}
             >
-              <AppText variant="label" style={{ color: t.fg }} importantForAccessibility="no">
-                {selected ? '✓' : t.glyph}
-              </AppText>
               <AppText variant="label" className="font-body-semibold" style={{ color: t.fg }} numberOfLines={1}>
                 {label}
               </AppText>

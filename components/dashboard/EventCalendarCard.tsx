@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { AppText, Card, DayStrip, IconButton, SegmentedControl } from '@/components/ui';
+import { AppText, Card, IconButton, SegmentedControl } from '@/components/ui';
 import { dayKey, formatMonthYear, monthWeeks, startOfWeek, weekDays } from '@/lib/format';
 import type { EventDay } from '@/lib/mock/dashboard';
 import { strings } from '@/lib/strings';
@@ -27,7 +27,8 @@ const fromKey = (key: string) => {
 /**
  * Manager Dashboard calendar: week or month view, arrows to page through, and
  * a dot on each match day. Paging lands on today when it's in view, otherwise
- * on the first day shown.
+ * on the first day shown. Week view is one row of the month grid, so switching
+ * to Month only adds the other weeks; the title is always the selected day's month.
  */
 export function EventCalendarCard({ eventDays, selected, onSelect }: EventCalendarCardProps) {
   const [mode, setMode] = useState<CalendarMode>('week');
@@ -68,7 +69,7 @@ export function EventCalendarCard({ eventDays, selected, onSelect }: EventCalend
       />
       <View className="flex-row items-center justify-between gap-3">
         <AppText variant="headline" accessibilityRole="header">
-          {formatMonthYear(mode === 'week' ? startOfWeek(cursor) : cursor)}
+          {formatMonthYear(fromKey(selected))}
         </AppText>
         <View className="flex-row gap-2">
           <IconButton
@@ -83,11 +84,7 @@ export function EventCalendarCard({ eventDays, selected, onSelect }: EventCalend
           />
         </View>
       </View>
-      {mode === 'week' ? (
-        <DayStrip days={week} selectedKey={selected} onSelect={onSelect} />
-      ) : (
-        <MonthGrid weeks={month} selectedKey={selected} onSelect={onSelect} />
-      )}
+      <MonthGrid weeks={mode === 'week' ? [week] : month} selectedKey={selected} onSelect={onSelect} />
     </Card>
   );
 }

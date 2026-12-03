@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ScreenHeader, TAB_SCREEN_CONTENT } from '@/components/layout/ScreenHeader';
 import { ShiftManageList } from '@/components/manage/ShiftManageList';
 import { TaskManageList } from '@/components/manage/TaskManageList';
-import { Button, ScreenBackground, SegmentedControl, type SegmentedOption } from '@/components/ui';
+import { AddButton, ScreenBackground, SegmentedControl, type SegmentedOption } from '@/components/ui';
 import { strings } from '@/lib/strings';
 
 const s = strings.manage;
@@ -17,7 +17,7 @@ const views: SegmentedOption<Mode>[] = [
   { value: 'tasks', label: s.tasks },
 ];
 
-/** Manager Shifts & tasks tab (M2–M4): one list at a time, New opens the matching editor. */
+/** Manager Shifts & tasks tab (M2–M4): one list at a time, + opens the matching editor. */
 export default function ManagerShiftsTasks() {
   const [view, setView] = useState<Mode>('shifts');
   const openNew = () =>
@@ -30,9 +30,7 @@ export default function ManagerShiftsTasks() {
           <ScreenHeader
             title={s.tabTitle}
             accessory={
-              <Button
-                label={s.new}
-                size="md"
+              <AddButton
                 onPress={openNew}
                 accessibilityLabel={view === 'shifts' ? s.newShiftA11y : s.newTaskA11y}
               />

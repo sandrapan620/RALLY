@@ -14,15 +14,19 @@ export const teams: Team[] = [
   { id: 'c', name: 'Wayfinding', leadName: 'Casey Morgan' },
 ];
 
+/**
+ * 62 critical posts. With 60 checked in, 45 are staffed before the moves (72%)
+ * and 60 after (96%): 6 spare people move first, then 9 from flex stations.
+ */
 export const stations: Station[] = [
-  { id: 'b-bag', teamId: 'b', name: 'Bag check', priority: 'critical', posts: 12 },
-  { id: 'b-scan', teamId: 'b', name: 'Ticket scan', priority: 'critical', posts: 10 },
+  { id: 'b-bag', teamId: 'b', name: 'Bag check', priority: 'critical', posts: 15 },
+  { id: 'b-scan', teamId: 'b', name: 'Ticket scan', priority: 'critical', posts: 14 },
   { id: 'b-greet', teamId: 'b', name: 'Greeters', priority: 'flex', posts: 6 },
-  { id: 'a-stands', teamId: 'a', name: 'Food stands', priority: 'critical', posts: 10 },
-  { id: 'a-restock', teamId: 'a', name: 'Restock runs', priority: 'flex', posts: 10 },
-  { id: 'c-escort', teamId: 'c', name: 'Accessible seating', priority: 'critical', posts: 8 },
-  { id: 'c-info', teamId: 'c', name: 'Info desk', priority: 'critical', posts: 4 },
-  { id: 'c-maps', teamId: 'c', name: 'Map hand-out', priority: 'flex', posts: 9 },
+  { id: 'a-stands', teamId: 'a', name: 'Food stands', priority: 'critical', posts: 18 },
+  { id: 'a-restock', teamId: 'a', name: 'Restock runs', priority: 'flex', posts: 4 },
+  { id: 'c-escort', teamId: 'c', name: 'Accessible seating', priority: 'critical', posts: 10 },
+  { id: 'c-info', teamId: 'c', name: 'Info desk', priority: 'critical', posts: 5 },
+  { id: 'c-maps', teamId: 'c', name: 'Map hand-out', priority: 'flex', posts: 5 },
 ];
 
 /** Check-ins for the last 3 weeks, then today. Gate crew has an early call time. */

@@ -14,7 +14,7 @@ export default function ManagerLayout() {
   return (
     <Tabs screenOptions={tabScreenOptions}>
       <Tabs.Screen name="index" options={{ title: strings.screens.dashboard, tabBarIcon: tabIcon(IconLayoutDashboard) }} />
-      <Tabs.Screen name="shifts" options={{ title: strings.screens.shiftsTasks, tabBarIcon: tabIcon(IconCalendarEvent) }} />
+      <Tabs.Screen name="shifts" options={{ title: strings.screens.shifts, tabBarIcon: tabIcon(IconCalendarEvent) }} />
       <Tabs.Screen
         name="incidents"
         options={{
